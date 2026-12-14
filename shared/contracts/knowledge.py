@@ -15,6 +15,7 @@ class CopilotDecision(StrEnum):
 
 class UserIdentity(BaseModel):
     user_id: str
+    email: str = ""
     display_name: str
     tenant_id: str
     role: str
