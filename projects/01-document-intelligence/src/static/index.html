@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Northwind Mutual · Document Intelligence Workbench</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --paper: #f5f5f5;
+      --surface: #ffffff;
+      --surface-muted: #ececec;
+      --ink: #2d3142;
+      --muted: #4f5d75;
+      --soft: #5a6580;
+      --rule: rgba(45, 49, 66, 0.14);
+      --rule-strong: rgba(45, 49, 66, 0.28);
+      --accent: #bf4520;
+      --accent-tint: rgba(191, 69, 32, 0.09);
+      --link: #2e5aa8;
+      --ok: #1f6f54;
+      --ok-tint: rgba(31, 111, 84, 0.10);
+      --warn: #9a5b13;
+      --warn-tint: rgba(154, 91, 19, 0.10);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: Georgia, "Times New Roman", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --radius: 6px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--link);
+      outline-offset: 2px;
+    }
+
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--rule);
+      padding: 1rem 1.5rem;
+    }
+
+    .topbar-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.2rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .pill {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 0.25rem 0.6rem;
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      background: var(--paper);
+      color: var(--muted);
+    }
+
+    .pill-link {
+      color: var(--link);
+      text-decoration: none;
+      border-color: rgba(46, 90, 168, 0.25);
+    }
+    .pill-link:hover { background: rgba(46, 90, 168, 0.08); }
+
+    main {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 1.25rem 1.5rem 2.5rem;
+      display: grid;
+      grid-template-columns: minmax(340px, 0.95fr) minmax(420px, 1.25fr);
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      main { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 0.75rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .panel-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .sample-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .chip-btn {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 0.35rem 0.55rem;
+      border: 1px solid var(--rule-strong);
+      border-radius: 4px;
+      background: var(--paper);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .chip-btn:hover { border-color: var(--ink); }
+    .chip-btn.active {
+      background: var(--accent-tint);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.3rem;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      padding: 0.5rem 0.65rem;
+      border: 1px solid var(--rule-strong);
+      border-radius: 4px;
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    textarea {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      line-height: 1.45;
+      min-height: 185px;
+      resize: vertical;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.85rem;
+    }
+
+    .btn {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.52rem 0.95rem;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover { filter: brightness(0.92); }
+
+    .btn-secondary {
+      background: var(--paper);
+      color: var(--ink);
+      border-color: var(--rule-strong);
+    }
+    .btn-secondary:hover { background: var(--surface-muted); }
+
+    .btn-ok {
+      background: var(--ok);
+      color: #ffffff;
+    }
+    .btn-ok:hover { filter: brightness(0.92); }
+
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .evidence-box {
+      margin-top: 1rem;
+      padding: 0.85rem;
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      background: var(--paper);
+    }
+
+    .evidence-preview {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--ink);
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    mark.span-hit {
+      background: rgba(191, 69, 32, 0.22);
+      color: var(--ink);
+      padding: 0 2px;
+      border-radius: 2px;
+      border-bottom: 2px solid var(--accent);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 0.25rem;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 1rem;
+    }
+
+    .tab-btn {
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 0.55rem 0.9rem;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .tab-btn[aria-selected="true"] {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .tab-panel[hidden] { display: none; }
+
+    .decision-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.85rem 1rem;
+      border-radius: 4px;
+      border: 1px solid var(--rule);
+      margin-bottom: 0.9rem;
+      background: var(--paper);
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.24rem 0.55rem;
+      border-radius: 4px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .badge-auto_accept { background: var(--ok-tint); color: var(--ok); border: 1px solid rgba(31, 111, 84, 0.35); }
+    .badge-human_review { background: var(--accent-tint); color: var(--accent); border: 1px solid rgba(191, 69, 32, 0.40); }
+    .badge-reject { background: var(--surface-muted); color: var(--ink); border: 1px solid var(--rule-strong); }
+    .badge-pending { background: var(--warn-tint); color: var(--warn); border: 1px solid rgba(154, 91, 19, 0.35); }
+    .badge-approved, .badge-corrected { background: var(--ok-tint); color: var(--ok); border: 1px solid rgba(31, 111, 84, 0.35); }
+    .badge-rejected { background: var(--surface-muted); color: var(--ink); border: 1px solid var(--rule-strong); }
+
+    .reason-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 0.9rem;
+    }
+    .reason-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 3px;
+      background: var(--accent-tint);
+      color: var(--accent);
+      border: 1px solid rgba(191, 69, 32, 0.30);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.52rem 0.5rem;
+      border-bottom: 1px solid var(--rule);
+      vertical-align: top;
+    }
+    th {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: var(--paper);
+    }
+    tr.field-row { cursor: pointer; }
+    tr.field-row:hover { background: rgba(45, 49, 66, 0.03); }
+
+    .tier-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 0.12rem 0.36rem;
+      border-radius: 3px;
+      border: 1px solid var(--rule);
+      color: var(--muted);
+    }
+
+    .conf-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+    }
+    .conf-bar {
+      width: 56px;
+      height: 6px;
+      border-radius: 3px;
+      background: var(--surface-muted);
+      overflow: hidden;
+    }
+    .conf-fill { height: 100%; background: var(--ok); }
+    .conf-fill.low { background: var(--accent); }
+
+    .span-code {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+      word-break: break-word;
+    }
+
+    .review-card {
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 0.9rem;
+      margin-bottom: 0.85rem;
+      background: var(--paper);
+    }
+    .review-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .edit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.6rem;
+      margin: 0.75rem 0;
+    }
+
+    .status-msg {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.55rem;
+      min-height: 1.2em;
+    }
+
+    .audit-item {
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 0.65rem 0.75rem;
+      margin-bottom: 0.55rem;
+      background: var(--paper);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+    }
+    .audit-meta {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      margin-bottom: 0.3rem;
+    }
+    .empty-state {
+      padding: 1.5rem;
+      text-align: center;
+      color: var(--muted);
+      border: 1px dashed var(--rule-strong);
+      border-radius: 4px;
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <p class="eyebrow">Northwind Mutual · 01 Document Intelligence</p>
+        <h1>Claims Intake &amp; Uncertain-Case Review Workbench</h1>
+      </div>
+      <nav class="meta-bar" aria-label="Service status and API links">
+        <span class="pill" id="health-pill">Loading runtime...</span>
+        <span class="pill" id="threshold-pill">Tier1 &gt;= 0.90 · Cap $15,000</span>
+        <a class="pill pill-link" href="/docs" target="_blank" rel="noopener">Swagger UI (/docs)</a>
+        <a class="pill pill-link" href="/redoc" target="_blank" rel="noopener">ReDoc (/redoc)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="intake-heading">
+      <div class="panel-header">
+        <h2 class="panel-title" id="intake-heading">1. Claim Packet Intake</h2>
+        <button type="button" class="btn btn-secondary" id="seed-all-btn">Process All 6 Samples</button>
+      </div>
+
+      <label>Synthetic Northwind Mutual Samples</label>
+      <div class="sample-chips" id="sample-chips" role="group" aria-label="Synthetic claim samples"></div>
+
+      <form id="claim-form">
+        <div class="form-row">
+          <div>
+            <label for="doc-id">Document ID</label>
+            <input id="doc-id" type="text" value="CLM-1001" required>
+          </div>
+          <div>
+            <label for="doc-type">Document Type</label>
+            <select id="doc-type">
+              <option value="fnol">fnol</option>
+              <option value="repair_estimate">repair_estimate</option>
+              <option value="police_report">police_report</option>
+              <option value="invoice">invoice</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="raw-text">Raw Claim Document Text</label>
+          <textarea id="raw-text" required placeholder="Paste or select a Northwind Mutual claim packet..."></textarea>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn btn-primary" id="extract-btn">Extract &amp; Route Claim</button>
+          <button type="button" class="btn btn-secondary" id="clear-highlight-btn">Clear Span Highlight</button>
+        </div>
+        <div class="status-msg" id="intake-status" aria-live="polite"></div>
+      </form>
+
+      <div class="evidence-box">
+        <label>Source Evidence Preview (click a field row on the right to highlight its evidence span)</label>
+        <div class="evidence-preview" id="evidence-preview">Select a sample or submit a claim to inspect highlighted evidence spans.</div>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Extraction, Review Queue, and Audit Results">
+      <div class="tabs" role="tablist">
+        <button class="tab-btn" role="tab" id="tab-extraction" aria-controls="panel-extraction" aria-selected="true">
+          Extraction &amp; Routing
+        </button>
+        <button class="tab-btn" role="tab" id="tab-reviews" aria-controls="panel-reviews" aria-selected="false">
+          Human Review Queue (<span id="review-count">0</span>)
+        </button>
+        <button class="tab-btn" role="tab" id="tab-audit" aria-controls="panel-audit" aria-selected="false">
+          Audit Events (<span id="audit-count">0</span>)
+        </button>
+      </div>
+
+      <div id="panel-extraction" class="tab-panel" role="tabpanel" aria-labelledby="tab-extraction">
+        <div id="extraction-content" class="empty-state">
+          Submit a claim packet on the left to inspect Tier 1 / Tier 2 field confidences, validation checks, and routing decision.
+        </div>
+      </div>
+
+      <div id="panel-reviews" class="tab-panel" role="tabpanel" aria-labelledby="tab-reviews" hidden>
+        <div class="actions" style="margin-top:0; margin-bottom:0.85rem;">
+          <select id="review-filter" aria-label="Filter review queue by status" style="max-width: 180px;">
+            <option value="pending">Pending only</option>
+            <option value="">All statuses</option>
+            <option value="approved">Approved</option>
+            <option value="corrected">Corrected</option>
+            <option value="rejected">Rejected</option>
+          </select>
+          <button type="button" class="btn btn-secondary" id="refresh-reviews-btn">Refresh Queue</button>
+        </div>
+        <div id="reviews-content" class="empty-state">No review items yet.</div>
+      </div>
+
+      <div id="panel-audit" class="tab-panel" role="tabpanel" aria-labelledby="tab-audit" hidden>
+        <div class="actions" style="margin-top:0; margin-bottom:0.85rem;">
+          <button type="button" class="btn btn-secondary" id="refresh-audit-btn">Refresh Audit Log</button>
+        </div>
+        <div id="audit-content" class="empty-state">No audit events recorded yet.</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const TENANT_ID = "northwind-mutual";
+    const TIER1_FIELDS = [
+      ["policy_number", "Policy Number"],
+      ["claimant_name", "Claimant Name"],
+      ["incident_date", "Incident Date"],
+      ["loss_type", "Loss Type"],
+      ["claimed_amount", "Claimed Amount"]
+    ];
+    const TIER2_FIELDS = [
+      ["vehicle_or_property_id", "Vehicle / Property ID"],
+      ["location", "Location"],
+      ["repair_vendor", "Repair Vendor"],
+      ["summary", "Summary"]
+    ];
+
+    let samples = [];
+    let lastRawText = "";
+    let activeSpan = "";
+
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderEvidencePreview(rawText, spanToHighlight) {
+      const el = document.getElementById("evidence-preview");
+      lastRawText = rawText || "";
+      activeSpan = spanToHighlight || "";
+      if (!lastRawText) {
+        el.textContent = "No document text.";
+        return;
+      }
+      if (!activeSpan) {
+        el.textContent = lastRawText;
+        return;
+      }
+      const idx = lastRawText.indexOf(activeSpan);
+      if (idx === -1) {
+        el.textContent = lastRawText;
+        return;
+      }
+      const before = escapeHtml(lastRawText.slice(0, idx));
+      const hit = escapeHtml(lastRawText.slice(idx, idx + activeSpan.length));
+      const after = escapeHtml(lastRawText.slice(idx + activeSpan.length));
+      el.innerHTML = `${before}<mark class="span-hit">${hit}</mark>${after}`;
+    }
+
+    async function loadHealth() {
+      const res = await fetch("/health");
+      const data = await res.json();
+      document.getElementById("health-pill").textContent =
+        `provider=${data.provider} · model=${data.model}`;
+      document.getElementById("threshold-pill").textContent =
+        `Tier1 >= ${data.tier1_min_confidence} · Cap $${Number(data.high_value_threshold_usd).toLocaleString()}`;
+    }
+
+    async function loadSamples() {
+      const res = await fetch("/v1/claims/samples");
+      samples = await res.json();
+      const container = document.getElementById("sample-chips");
+      container.innerHTML = "";
+      samples.forEach((sample, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip-btn" + (idx === 0 ? " active" : "");
+        btn.textContent = sample.document_id;
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".chip-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          selectSample(sample);
+        });
+        container.appendChild(btn);
+      });
+      if (samples.length > 0) {
+        selectSample(samples[0]);
+      }
+    }
+
+    function selectSample(sample) {
+      document.getElementById("doc-id").value = sample.document_id;
+      document.getElementById("doc-type").value = sample.document_type || "fnol";
+      document.getElementById("raw-text").value = sample.raw_text;
+      renderEvidencePreview(sample.raw_text, "");
+    }
+
+    function renderFieldTable(extraction) {
+      const rows = [
+        ...TIER1_FIELDS.map(([k, label]) => ({ key: k, label, tier: "T1", min: 0.90 })),
+        ...TIER2_FIELDS.map(([k, label]) => ({ key: k, label, tier: "T2", min: 0.75 }))
+      ];
+      const bodyHtml = rows.map(row => {
+        const field = extraction[row.key] || { value: null, confidence: 0, evidence_span: null };
+        const valText = field.value === null || field.value === undefined ? "—" : String(field.value);
+        const pct = Math.round((field.confidence || 0) * 100);
+        const isLow = (row.tier === "T1" && (field.value === null || field.confidence < row.min))
+          || (row.tier === "T2" && field.value !== null && field.confidence < row.min);
+        const span = field.evidence_span || "";
+        return `
+          <tr class="field-row" data-span="${escapeHtml(span)}">
+            <td><span class="tier-tag">${row.tier}</span> ${escapeHtml(row.label)}</td>
+            <td><strong>${escapeHtml(valText)}</strong></td>
+            <td>
+              <div class="conf-wrap">
+                <div class="conf-bar"><div class="conf-fill ${isLow ? "low" : ""}" style="width:${pct}%"></div></div>
+                <span>${(field.confidence || 0).toFixed(2)}</span>
+              </div>
+            </td>
+            <td><span class="span-code">${span ? escapeHtml(span) : "—"}</span></td>
+          </tr>
+        `;
+      }).join("");
+
+      return `
+        <table>
+          <thead>
+            <tr>
+              <th>Field</th>
+              <th>Extracted Value</th>
+              <th>Confidence</th>
+              <th>Evidence Span (click to highlight)</th>
+            </tr>
+          </thead>
+          <tbody>${bodyHtml}</tbody>
+        </table>
+      `;
+    }
+
+    function renderExtractionResult(result) {
+      const container = document.getElementById("extraction-content");
+      const reasonsHtml = (result.review_reasons || []).length
+        ? `<div class="reason-list">${result.review_reasons.map(r => `<span class="reason-tag">${escapeHtml(r)}</span>`).join("")}</div>`
+        : "";
+      const issuesHtml = (result.validation_issues || []).length
+        ? `<div style="margin-bottom:0.85rem;">
+            ${result.validation_issues.map(i => `<div class="pill" style="display:block;margin-bottom:0.3rem;"><strong>${escapeHtml(i.code)}</strong> (${escapeHtml(i.severity)}): ${escapeHtml(i.message)}</div>`).join("")}
+           </div>`
+        : "";
+
+      container.className = "";
+      container.innerHTML = `
+        <div class="decision-banner">
+          <div>
+            <span class="badge badge-${escapeHtml(result.decision)}">${escapeHtml(result.decision)}</span>
+            <span class="pill" style="margin-left:0.4rem;">doc=${escapeHtml(result.document_id)}</span>
+            ${result.review_item_id ? `<span class="pill" style="margin-left:0.4rem;">review=${escapeHtml(result.review_item_id)}</span>` : ""}
+          </div>
+          <div class="pill">${escapeHtml(result.correlation_id)} · ${result.latency_ms} ms</div>
+        </div>
+        ${reasonsHtml}
+        ${issuesHtml}
+        ${renderFieldTable(result.extraction)}
+      `;
+
+      container.querySelectorAll("tr.field-row").forEach(tr => {
+        tr.addEventListener("click", () => {
+          const span = tr.getAttribute("data-span") || "";
+          renderEvidencePreview(document.getElementById("raw-text").value, span);
+        });
+      });
+    }
+
+    async function submitClaim(docPayload) {
+      const res = await fetch("/v1/claims/extract", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(docPayload)
+      });
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+      return await res.json();
+    }
+
+    async function refreshReviews() {
+      const status = document.getElementById("review-filter").value;
+      const qs = new URLSearchParams({ tenant_id: TENANT_ID });
+      if (status) qs.set("status", status);
+      const res = await fetch(`/v1/reviews?${qs.toString()}`);
+      const items = await res.json();
+
+      const pendingRes = await fetch(`/v1/reviews?tenant_id=${TENANT_ID}&status=pending`);
+      const pendingItems = await pendingRes.json();
+      document.getElementById("review-count").textContent = pendingItems.length;
+
+      const container = document.getElementById("reviews-content");
+      if (!items.length) {
+        container.className = "empty-state";
+        container.textContent = "No review items matching the selected filter.";
+        return;
+      }
+
+      container.className = "";
+      container.innerHTML = items.map(item => {
+        const ext = item.proposed_extraction || {};
+        const val = (f) => (ext[f] && ext[f].value !== null && ext[f].value !== undefined) ? ext[f].value : "";
+        const reasons = (item.reasons || []).map(r => `<span class="reason-tag">${escapeHtml(r)}</span>`).join("");
+        const resolvedBanner = item.status !== "pending"
+          ? `<div class="pill">Resolved by ${escapeHtml(item.reviewer || "operator")} · ${escapeHtml(item.resolution_notes || "")}</div>`
+          : `
+            <div class="edit-grid">
+              <div><label>Policy Number</label><input type="text" data-field="policy_number" value="${escapeHtml(val("policy_number"))}"></div>
+              <div><label>Claimant Name</label><input type="text" data-field="claimant_name" value="${escapeHtml(val("claimant_name"))}"></div>
+              <div><label>Incident Date</label><input type="text" data-field="incident_date" value="${escapeHtml(val("incident_date"))}" placeholder="YYYY-MM-DD"></div>
+              <div><label>Claimed Amount</label><input type="number" step="0.01" data-field="claimed_amount" value="${escapeHtml(val("claimed_amount"))}"></div>
+            </div>
+            <div class="form-row">
+              <div><label>Reviewer</label><input type="text" data-meta="reviewer" value="elena.cho"></div>
+              <div><label>Resolution Notes</label><input type="text" data-meta="notes" placeholder="Verified against ClaimCore"></div>
+            </div>
+            <div class="actions">
+              <button type="button" class="btn btn-ok" data-action="approved">Approve As-Is</button>
+              <button type="button" class="btn btn-primary" data-action="corrected">Save Corrections</button>
+              <button type="button" class="btn btn-secondary" data-action="rejected">Reject</button>
+            </div>
+          `;
+
+        return `
+          <article class="review-card" data-review-id="${escapeHtml(item.review_id)}">
+            <div class="review-card-head">
+              <div>
+                <strong>${escapeHtml(item.document_id)}</strong>
+                <span class="pill" style="margin-left:0.35rem;">${escapeHtml(item.review_id)}</span>
+              </div>
+              <span class="badge badge-${escapeHtml(item.status)}">${escapeHtml(item.status)}</span>
+            </div>
+            <div class="reason-list">${reasons}</div>
+            ${resolvedBanner}
+          </article>
+        `;
+      }).join("");
+
+      container.querySelectorAll(".review-card button[data-action]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const card = btn.closest(".review-card");
+          const reviewId = card.getAttribute("data-review-id");
+          const action = btn.getAttribute("data-action");
+          const reviewer = card.querySelector('input[data-meta="reviewer"]').value.trim() || "elena.cho";
+          const notes = card.querySelector('input[data-meta="notes"]').value.trim() || null;
+
+          const correctedFields = {};
+          if (action === "corrected") {
+            card.querySelectorAll("input[data-field]").forEach(inp => {
+              const key = inp.getAttribute("data-field");
+              const raw = inp.value.trim();
+              if (raw !== "") {
+                correctedFields[key] = key === "claimed_amount" ? Number(raw) : raw;
+              }
+            });
+          }
+
+          await fetch(`/v1/reviews/${reviewId}/resolve`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              tenant_id: TENANT_ID,
+              reviewer,
+              status: action,
+              corrected_fields: correctedFields,
+              notes
+            })
+          });
+          await refreshReviews();
+          await refreshAudit();
+        });
+      });
+    }
+
+    async function refreshAudit() {
+      const res = await fetch(`/v1/audit-events?tenant_id=${TENANT_ID}`);
+      const events = await res.json();
+      document.getElementById("audit-count").textContent = events.length;
+      const container = document.getElementById("audit-content");
+      if (!events.length) {
+        container.className = "empty-state";
+        container.textContent = "No audit events recorded yet.";
+        return;
+      }
+      container.className = "";
+      container.innerHTML = [...events].reverse().map(evt => `
+        <div class="audit-item">
+          <div class="audit-meta">
+            <span><strong>${escapeHtml(evt.event_type)}</strong> · ${escapeHtml(evt.correlation_id)}</span>
+            <span>${escapeHtml(evt.timestamp)}</span>
+          </div>
+          <div>${escapeHtml(JSON.stringify(evt.payload))}</div>
+        </div>
+      `).join("");
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.setAttribute("aria-selected", "false"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.hidden = true);
+        btn.setAttribute("aria-selected", "true");
+        document.getElementById(btn.getAttribute("aria-controls")).hidden = false;
+      });
+    });
+
+    document.getElementById("claim-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const statusEl = document.getElementById("intake-status");
+      statusEl.textContent = "Running extraction and policy validation...";
+      try {
+        const result = await submitClaim({
+          document_id: document.getElementById("doc-id").value.trim(),
+          tenant_id: TENANT_ID,
+          document_type: document.getElementById("doc-type").value,
+          raw_text: document.getElementById("raw-text").value
+        });
+        renderEvidencePreview(document.getElementById("raw-text").value, "");
+        renderExtractionResult(result);
+        await refreshReviews();
+        await refreshAudit();
+        statusEl.textContent = `Processed ${result.document_id} -> ${result.decision} (${result.latency_ms} ms)`;
+      } catch (err) {
+        statusEl.textContent = `Error: ${err.message}`;
+      }
+    });
+
+    document.getElementById("seed-all-btn").addEventListener("click", async () => {
+      const statusEl = document.getElementById("intake-status");
+      statusEl.textContent = `Processing ${samples.length} synthetic claims...`;
+      let lastResult = null;
+      for (const sample of samples) {
+        lastResult = await submitClaim(sample);
+      }
+      if (lastResult) {
+        selectSample(samples[samples.length - 1]);
+        renderExtractionResult(lastResult);
+      }
+      await refreshReviews();
+      await refreshAudit();
+      statusEl.textContent = `Processed all ${samples.length} Northwind Mutual sample claims.`;
+    });
+
+    document.getElementById("clear-highlight-btn").addEventListener("click", () => {
+      renderEvidencePreview(document.getElementById("raw-text").value, "");
+    });
+    document.getElementById("review-filter").addEventListener("change", refreshReviews);
+    document.getElementById("refresh-reviews-btn").addEventListener("click", refreshReviews);
+    document.getElementById("refresh-audit-btn").addEventListener("click", refreshAudit);
+
+    (async () => {
+      await loadHealth();
+      await loadSamples();
+      await refreshReviews();
+      await refreshAudit();
+    })();
+  </script>
+</body>
+</html>

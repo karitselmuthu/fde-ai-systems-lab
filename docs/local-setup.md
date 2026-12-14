@@ -54,7 +54,7 @@ LLM_PROVIDER=openai_compatible LLM_BASE_URL=http://localhost:11434/v1 LLM_MODEL=
   python3 projects/01-document-intelligence/demo/run_demo.py
 ```
 
-Or run the FastAPI service directly:
+Or run the FastAPI service + Web UI directly (`http://localhost:8001/` for the Claims Intake & Review Workbench, `http://localhost:8001/docs` for Swagger UI):
 
 ```bash
 LLM_PROVIDER=openai_compatible LLM_BASE_URL=http://localhost:11434/v1 LLM_MODEL=llama3.2 \

@@ -19,6 +19,7 @@ from shared.contracts.claims import (  # noqa: E402
     RoutingDecision,
 )
 from shared.mock_customer.document_portal.loader import load_synthetic_claims  # noqa: E402
+from src.app import create_app, get_ui_html, list_sample_claims  # noqa: E402
 from src.extractor import BaseClaimExtractor, ExtractionError  # noqa: E402
 from src.pipeline import DocumentIntelligencePipeline  # noqa: E402
 
@@ -139,6 +140,29 @@ class TestNorthwindDocumentIntelligence(unittest.TestCase):
         self.assertGreaterEqual(report["auto_accepted_tier1_accuracy"], 0.98)
         self.assertGreaterEqual(report["uncertain_case_recall"], 0.95)
         self.assertGreaterEqual(report["stp_rate"], 0.50)
+
+    def test_web_ui_html_and_sample_claims_loader(self) -> None:
+        html = get_ui_html()
+        self.assertIn("Claims Intake &amp; Uncertain-Case Review Workbench", html)
+        self.assertIn("/v1/claims/extract", html)
+        self.assertIn("/v1/claims/samples", html)
+        self.assertIn("/v1/reviews", html)
+        self.assertIn('role="tablist"', html)
+
+        samples = list_sample_claims("northwind-mutual")
+        self.assertEqual(len(samples), 6)
+        self.assertEqual(list_sample_claims("other-tenant"), [])
+
+        try:
+            from fastapi.testclient import TestClient  # type: ignore
+        except ImportError:
+            return
+
+        client = TestClient(create_app())
+        home = client.get("/")
+        self.assertEqual(home.status_code, 200)
+        self.assertIn("Northwind Mutual", home.text)
+        self.assertEqual(len(client.get("/v1/claims/samples").json()), 6)
 
 
 if __name__ == "__main__":

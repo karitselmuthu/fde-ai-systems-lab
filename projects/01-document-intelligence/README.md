@@ -22,7 +22,7 @@ Northwind Mutual receives ~1,400 claims packets per week across email attachment
 | Extraction | [src/extractor.py](src/extractor.py) | Typed `ClaimExtraction` with per-field confidence and verbatim `evidence_span` quotes |
 | Validation | [src/validator.py](src/validator.py) | Policy regex (`NM-AU/HO/CA-XXXXXX`), non-future ISO dates, amount bounds, conflicting dollar totals, unreadable payload detection |
 | Routing | [src/router.py](src/router.py) | Routes packets to `auto_accept`, `human_review` (with explicit reason codes), or `reject` |
-| Orchestration & API | [src/pipeline.py](src/pipeline.py), [src/app.py](src/app.py) | Correlation IDs, PII-redacted audit events, fail-safe `human_review` on runtime errors, FastAPI endpoints |
+| Orchestration & API | [src/pipeline.py](src/pipeline.py), [src/app.py](src/app.py), [src/static/index.html](src/static/index.html) | Correlation IDs, PII-redacted audit events, fail-safe `human_review`, FastAPI endpoints, and Claims Intake & Review Web UI (`/`) |
 | Evaluation | [eval/evaluate.py](eval/evaluate.py) | Scores accuracy and uncertain-case recall against `shared/data/golden-sets/northwind-claims-golden.json` |
 
 ## Agreed Field-Accuracy & Routing Targets
@@ -52,9 +52,11 @@ python3 projects/01-document-intelligence/eval/evaluate.py
 python3 -m unittest discover -s projects/01-document-intelligence/tests -p "test_*.py" -v
 ```
 
-### Tier 2 — FastAPI Service & `curl` Walkthrough
+### Tier 2 — Web UI, FastAPI Service & `curl` Walkthrough
 
-Start the service (either in deterministic `mock` mode or pointed at local Ollama):
+Start the service (either in deterministic `mock` mode or pointed at local Ollama), then open:
+- **Web UI Workbench:** `http://localhost:8001/` (pick/edit claims, inspect field confidences + `evidence_span` highlights, approve or correct items in the Human Review Queue, and inspect redacted audit events)
+- **Swagger UI / ReDoc:** `http://localhost:8001/docs` and `http://localhost:8001/redoc`
 
 ```bash
 # Mock mode
