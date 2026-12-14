@@ -37,3 +37,20 @@ class TestCWPPAndSchemeHardening(unittest.TestCase):
         self.assertTrue(
             (REPO_ROOT / "deploy" / "cloud-optional" / "cwpp" / "workload-policy.yaml").exists()
         )
+
+    def test_gcp_opt_in_manifests_and_dockerfile_pythonpath(self) -> None:
+        dockerfile = (REPO_ROOT / "deploy" / "local" / "Dockerfile.service").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("PYTHONPATH=/app", dockerfile)
+
+        gcp_dir = REPO_ROOT / "deploy" / "cloud-optional" / "gcp"
+        self.assertTrue((gcp_dir / "README.md").exists())
+        for filename in ("cloud-run-doc-intel.yaml", "cloud-run-knowledge-copilot.yaml"):
+            manifest = (gcp_dir / filename).read_text(encoding="utf-8")
+            self.assertIn("internal-and-cloud-load-balancing", manifest)
+            self.assertIn("runAsNonRoot: true", manifest)
+            self.assertIn("allowPrivilegeEscalation: false", manifest)
+            self.assertIn("readOnlyRootFilesystem: true", manifest)
+            self.assertIn("AUTH_MODE", manifest)
+            self.assertIn("PERSISTENCE_BACKEND", manifest)
