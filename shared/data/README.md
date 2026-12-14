@@ -2,9 +2,22 @@
 
 All records in `shared/data/` are **100% synthetic** and contain no real customer PII or PHI.
 
+## Data Lifecycle
+
+![Shared Synthetic Data and Golden Set Loop](../../docs/diagrams/shared-data-flow.svg)
+
+*Interactive version: [shared-data-flow.html](../../docs/diagrams/shared-data-flow.html)*
+
 ## Directories
-- `synthetic/claims/` — Synthetic Northwind Mutual auto & property claim packets (FNOL, repair estimates, police reports, edge cases).
-- `synthetic/policies/` — Policy documents for downstream retrieval projects.
-- `synthetic/returns/` — Retail/returns datasets for downstream projects.
-- `synthetic/freight-operations/` — Logistics/freight datasets for downstream projects.
-- `golden-sets/` — Labeled ground-truth datasets (`northwind-claims-golden.json`) used by `eval/evaluate.py` to verify field-level accuracy and uncertain-case routing recall.
+
+| Directory | Status | Purpose | Consumers |
+|---|---|---|---|
+| `synthetic/claims/` | **Active (6 files)** | Northwind Mutual auto & property claim packets (clean FNOL, smudged estimate, high-value hail, injury + missing date, corrupted scan) | `01-document-intelligence` |
+| `synthetic/policies/` | Planned | Policy wording & coverage documents for grounded retrieval | `02-knowledge-copilot` |
+| `synthetic/returns/` | Planned | Customer return/refund cases for workflow agent tools | `03-workflow-agent` |
+| `synthetic/freight-operations/` | Planned | Freight/logistics operational records | `03-workflow-agent`, `04-ops-insights-and-ship` |
+| `golden-sets/` | **Active (`northwind-claims-golden.json`)** | 10 labeled Northwind Mutual claims with expected fields and expected routing decisions (`auto_accept`, `human_review`, `reject`) | `eval/evaluate.py`, `04-ops-insights-and-ship` |
+
+## Tenant Scoping
+
+Documents are loaded via [shared/mock_customer/document_portal/loader.py](../mock_customer/document_portal/loader.py), which filters records by `tenant_id` (e.g., `northwind-mutual`) before returning `ClaimDocumentInput` payloads.

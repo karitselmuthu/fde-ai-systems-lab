@@ -2,22 +2,33 @@
 
 A local-first engineering lab and Forward Deployed Engineer (FDE) reference platform simulating end-to-end enterprise AI engagements: from discovery and scoping through document intelligence, grounded knowledge copilots, human-in-the-loop workflow agents, and production operations handover.
 
+## System Architecture
+
+![FDE AI Systems Lab Architecture](docs/diagrams/lab-architecture.svg)
+
+*Interactive version: [docs/diagrams/lab-architecture.html](docs/diagrams/lab-architecture.html)*
+
+## Project Portfolio
+
+| Project | Status | Simulated Client | FDE Focus | README |
+|---|---|---|---|---|
+| `01-document-intelligence` | **Active (Implemented)** | Northwind Mutual | Map claims work, agree field-accuracy goals, define uncertain-case review | [Project 01 README](projects/01-document-intelligence/README.md) |
+| `02-knowledge-copilot` | Planned | *TBD* | Grounded RAG, tenant ACL filtering, citation enforcement, refusal behavior | [Project 02 README](projects/02-knowledge-copilot/README.md) |
+| `03-workflow-agent` | Planned | *TBD* | Policy guardrails, typed tool execution, human approval queue integration | [Project 03 README](projects/03-workflow-agent/README.md) |
+| `04-ops-insights-and-ship` | Planned | *TBD* | Telemetry aggregation, golden-set regression gates, handover runbooks | [Project 04 README](projects/04-ops-insights-and-ship/README.md) |
+
 ## Architecture & Principles
 
 - **Local-First Runtime**: Runs completely locally via Python (`uv`), FastAPI, Docker Compose (Postgres with `pgvector` + Ollama/OpenAI-compatible endpoint), and deterministic mock mode (`LLM_PROVIDER=mock`) for offline CI.
 - **Zero Cloud Cost by Default**: All cloud deployment manifests live under `deploy/cloud-optional/` and are never invoked by default workflows.
-- **Tenant-Isolated & Auditable**: Shared contracts, correlation IDs, and structured audit events connect every project to the simulated customer environment (`shared/mock_customer/`).
+- **Tenant-Isolated & Auditable**: Shared contracts (`shared/contracts/`), correlation IDs (`shared/telemetry/correlation.py`), and PII-redacted audit events (`shared/telemetry/audit_events.py`) connect every project to the simulated customer environment (`shared/mock_customer/`).
 - **FDE Playbook & Templates**: Complete engagement methodology and 13 ready-to-use customer delivery templates in `docs/`.
 
 ## Repository Layout
 
-- `docs/` — Program map, architecture, local setup, cost boundaries, testing strategy, FDE playbook, and engagement templates.
-- `shared/` — Shared Pydantic contracts, mock customer FastAPI services, telemetry utilities, synthetic domain datasets, and evaluation golden sets.
-- `projects/` — Four progressive AI system implementations:
-  1. `01-document-intelligence` — Ingestion, classification, structured extraction, and schema validation.
-  2. `02-knowledge-copilot` — Grounded retrieval, citation enforcement, tenant ACL filtering, and refusal behavior.
-  3. `03-workflow-agent` — Tool-calling operational agent with policy guardrails and human approval queue integration.
-  4. `04-ops-insights-and-ship` — Telemetry aggregation, evaluation harness, failure-mode dashboards, and release readiness gates.
+- `docs/` — Program map, architecture, local setup, cost boundaries, testing strategy, FDE playbook, engagement templates, and `diagrams/` (`.html` + exported `.svg`).
+- `shared/` — Shared Pydantic contracts, mock customer services (`approvals/`, `document_portal/`, `identity/`, `ticketing/`, `operations_api/`), telemetry utilities, synthetic domain datasets, and evaluation golden sets ([shared/data/README.md](shared/data/README.md)).
+- `projects/` — Four progressive FDE AI system implementations (`01` through `04`).
 - `tests/` — Unit, integration, security, failover, and acceptance test suites.
 - `deploy/` — Local container/service definitions (`deploy/local/`) and opt-in cloud stubs (`deploy/cloud-optional/`).
 
@@ -26,7 +37,7 @@ A local-first engineering lab and Forward Deployed Engineer (FDE) reference plat
 ```bash
 cp .env.example .env
 uv sync --all-extras
-make test
+python3 projects/01-document-intelligence/demo/run_demo.py
+python3 projects/01-document-intelligence/eval/evaluate.py
+python3 -m unittest discover -s projects/01-document-intelligence/tests -p "test_*.py" -v
 ```
-
-See [docs/local-setup.md](docs/local-setup.md) and [docs/program-map.md](docs/program-map.md) for full details.

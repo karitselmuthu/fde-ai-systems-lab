@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="doc-intel-title doc-intel-desc" id="d-01-document-intelligence-root">
+        <title id="doc-intel-title">Northwind Mutual Claims Triage Flowchart</title>
+        <desc id="doc-intel-desc">Flowchart showing incoming Northwind Mutual claim packets undergoing structured extraction, deterministic validation, and uncertain-case routing to auto-accept, human review, or reject.</desc>
+        <defs>
+      <style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap');
+      #d-01-document-intelligence-root { --color-paper: #f5f5f5;
+      --color-ink: #2d3142;
+      --color-muted: #4f5d75;
+      --color-accent: #bf4520;
+      --font-sans: 'Geist', system-ui, sans-serif;
+      --font-serif: 'Instrument Serif', serif;
+      --font-mono: 'Geist Mono', ui-monospace, monospace; }
+      #d-01-document-intelligence-root { font-family: var(--font-sans); color: var(--color-ink); }
+      #d-01-document-intelligence-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#d-01-document-intelligence-root .diagram-container { overflow-x: visible; }
+}</style>
+          <marker id="d-01-document-intelligence-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+          <marker id="d-01-document-intelligence-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+        </defs>
+
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+        <!-- Arrows (drawn before boxes) -->
+        <!-- Claim Packet -> Extract -->
+        <line x1="480" y1="88" x2="480" y2="128" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#d-01-document-intelligence-arrow)"/>
+        <!-- Extract -> Validate -->
+        <line x1="480" y1="184" x2="480" y2="224" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#d-01-document-intelligence-arrow)"/>
+        <!-- Validate -> Decision Diamond -->
+        <line x1="480" y1="280" x2="480" y2="320" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#d-01-document-intelligence-arrow)"/>
+        <!-- Diamond Left -> Reject -->
+        <line x1="364" y1="368" x2="220" y2="368" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#d-01-document-intelligence-arrow)"/>
+        <!-- Diamond Right -> Human Review (coral accent) -->
+        <line x1="596" y1="368" x2="736" y2="368" stroke="#bf4520" stroke-width="1.4" marker-end="url(#d-01-document-intelligence-arrow-accent)"/>
+        <!-- Diamond Bottom -> Auto-Accept -->
+        <line x1="480" y1="416" x2="480" y2="452" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#d-01-document-intelligence-arrow)"/>
+
+        <!-- Arrow labels (with 6-10px gap and opaque mask) -->
+        <rect x="256" y="348" width="76" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="294" y="357" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CORRUPTED</text>
+
+        <rect x="616" y="348" width="96" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="664" y="357" fill="#bf4520" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">LOW CONF / RISK</text>
+
+        <rect x="492" y="424" width="60" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="522" y="433" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ALL CLEAR</text>
+
+        <!-- Start oval -->
+        <rect x="380" y="36" width="200" height="52" rx="20" fill="#f5f5f5"/>
+        <rect x="380" y="36" width="200" height="52" rx="20" fill="#2d3142" stroke="#2d3142" stroke-width="1" fill-opacity="0.03" stroke-opacity="0.30"/>
+        <text x="480" y="60" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Claim Packet</text>
+        <text x="480" y="76" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">fnol · estimate · pdf</text>
+
+        <!-- Step 1: Extract -->
+        <rect x="360" y="128" width="240" height="56" rx="6" fill="#f5f5f5"/>
+        <rect x="360" y="128" width="240" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="480" y="152" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Structured Extraction</text>
+        <text x="480" y="168" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">mock | ollama · confidence + span</text>
+
+        <!-- Step 2: Validate -->
+        <rect x="360" y="224" width="240" height="56" rx="6" fill="#f5f5f5"/>
+        <rect x="360" y="224" width="240" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="480" y="248" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Deterministic Validation</text>
+        <text x="480" y="264" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NM-XX-000000 · dates · totals</text>
+
+        <!-- Focal Decision Diamond -->
+        <polygon points="480,320 596,368 480,416 364,368" fill="#f5f5f5"/>
+        <polygon points="480,320 596,368 480,416 364,368" fill="#bf4520" stroke="#bf4520" stroke-width="1" fill-opacity="0.08"/>
+        <text x="480" y="364" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Uncertain or</text>
+        <text x="480" y="380" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">&gt;$15k / injury?</text>
+
+        <!-- Left terminal: Reject -->
+        <rect x="44" y="340" width="176" height="56" rx="20" fill="#f5f5f5"/>
+        <rect x="44" y="340" width="176" height="56" rx="20" fill="#2d3142" stroke="#2d3142" stroke-width="1" fill-opacity="0.03" stroke-opacity="0.30"/>
+        <text x="132" y="364" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Reject</text>
+        <text x="132" y="380" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">UNREADABLE_DOCUMENT</text>
+
+        <!-- Right terminal (focal): Human Review -->
+        <rect x="736" y="340" width="184" height="56" rx="20" fill="#f5f5f5"/>
+        <rect x="736" y="340" width="184" height="56" rx="20" fill="#bf4520" stroke="#bf4520" stroke-width="1" fill-opacity="0.08"/>
+        <text x="828" y="364" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Human Review Queue</text>
+        <text x="828" y="380" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">reason codes + spans</text>
+
+        <!-- Bottom terminal: Auto-Accept -->
+        <rect x="372" y="452" width="216" height="52" rx="20" fill="#f5f5f5"/>
+        <rect x="372" y="452" width="216" height="52" rx="20" fill="#2d3142" stroke="#2d3142" stroke-width="1" fill-opacity="0.03" stroke-opacity="0.30"/>
+        <text x="480" y="476" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Auto-Accept (STP)</text>
+        <text x="480" y="492" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">tier1 &gt;= 0.90 · audit event</text>
+
+        <!-- Legend -->
+        <line x1="40" y1="532" x2="920" y2="532" stroke="#2d3142" stroke-width="0.8" stroke-opacity="0.10"/>
+        <text x="40" y="552" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">LEGEND · SHAPE CARRIES TYPE</text>
+
+        <rect x="40" y="568" width="24" height="12" rx="6" fill="#2d3142" stroke="#2d3142" stroke-width="1" fill-opacity="0.03" stroke-opacity="0.30"/>
+        <text x="72" y="578" fill="#4f5d75" font-size="9" font-family="'Geist', system-ui, sans-serif">Start / outcome (oval)</text>
+
+        <rect x="240" y="568" width="24" height="12" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="272" y="578" fill="#4f5d75" font-size="9" font-family="'Geist', system-ui, sans-serif">Pipeline stage</text>
+
+        <polygon points="400,574 412,568 424,574 412,580" fill="#bf4520" stroke="#bf4520" stroke-width="1" fill-opacity="0.08"/>
+        <text x="432" y="578" fill="#4f5d75" font-size="9" font-family="'Geist', system-ui, sans-serif">Focal policy gate</text>
+
+        <line x1="580" y1="574" x2="612" y2="574" stroke="#bf4520" stroke-width="1.4" marker-end="url(#d-01-document-intelligence-arrow-accent)"/>
+        <text x="620" y="578" fill="#4f5d75" font-size="9" font-family="'Geist', system-ui, sans-serif">Uncertain-case escalation</text>
+      </svg>

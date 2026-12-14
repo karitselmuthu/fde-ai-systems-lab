@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ops-insights-title ops-insights-desc" id="d-04-ops-insights-and-ship-root">
+        <title id="ops-insights-title">04 Ops Insights and Ship Architecture</title>
+        <desc id="ops-insights-desc">Planned architecture showing audit telemetry and golden-set evaluations feeding failure-mode triage, a release readiness gate, and customer handover runbooks.</desc>
+        <defs>
+      <style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap');
+      #d-04-ops-insights-and-ship-root { --color-paper: #f5f5f5;
+      --color-ink: #2d3142;
+      --color-muted: #4f5d75;
+      --color-accent: #bf4520;
+      --font-sans: 'Geist', system-ui, sans-serif;
+      --font-serif: 'Instrument Serif', serif;
+      --font-mono: 'Geist Mono', ui-monospace, monospace; }
+      #d-04-ops-insights-and-ship-root { font-family: var(--font-sans); color: var(--color-ink); }
+      #d-04-ops-insights-and-ship-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#d-04-ops-insights-and-ship-root .diagram-container { overflow-x: visible; }
+}</style>
+          <marker id="d-04-ops-insights-and-ship-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+          <marker id="d-04-ops-insights-and-ship-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+          <marker id="d-04-ops-insights-and-ship-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+        </defs>
+
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+        <!-- Zones -->
+        <rect x="32" y="72" width="212" height="360" rx="8" fill="#2d3142" stroke="#2d3142" stroke-width="0.8" fill-opacity="0.02" stroke-opacity="0.10"/>
+        <rect x="76" y="76" width="124" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="138" y="85" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">SIGNALS</text>
+
+        <rect x="320" y="72" width="320" height="360" rx="8" fill="#2d3142" stroke="#2d3142" stroke-width="0.8" fill-opacity="0.02" stroke-opacity="0.10"/>
+        <rect x="404" y="76" width="152" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="480" y="85" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">READINESS ENGINE</text>
+
+        <!-- Arrows -->
+        <path d="M 224,180 H 284 Q 292,180 292,188 V 244 Q 292,252 300,252 H 352" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#d-04-ops-insights-and-ship-arrow)"/>
+        <path d="M 224,340 H 284 Q 292,340 292,332 V 276 Q 292,268 300,268 H 352" fill="none" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#d-04-ops-insights-and-ship-arrow-link)"/>
+        <line x1="480" y1="228" x2="480" y2="188" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#d-04-ops-insights-and-ship-arrow)"/>
+        <line x1="480" y1="292" x2="480" y2="332" stroke="#bf4520" stroke-width="1.4" marker-end="url(#d-04-ops-insights-and-ship-arrow-accent)"/>
+        <line x1="608" y1="364" x2="736" y2="364" stroke="#bf4520" stroke-width="1.4" marker-end="url(#d-04-ops-insights-and-ship-arrow-accent)"/>
+        <path d="M 828,332 V 164 Q 828,156 820,156 H 608" fill="none" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#d-04-ops-insights-and-ship-arrow)"/>
+
+        <!-- Arrow labels -->
+        <rect x="492" y="200" width="76" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="530" y="209" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CLUSTERS</text>
+
+        <rect x="492" y="304" width="60" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="522" y="313" fill="#bf4520" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CHECK</text>
+
+        <rect x="644" y="344" width="64" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="676" y="353" fill="#bf4520" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">PASS</text>
+
+        <rect x="676" y="136" width="84" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="718" y="145" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">RUNBOOK</text>
+
+        <!-- Signal nodes -->
+        <rect x="52" y="148" width="172" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="52" y="148" width="172" height="64" rx="6" fill="#2d3142" stroke="#4f5d75" stroke-width="1" fill-opacity="0.05"/>
+        <rect x="60" y="156" width="36" height="12" rx="2" fill="none" stroke="#4f5d75" stroke-width="0.8" stroke-opacity="0.50"/>
+        <text x="78" y="165" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">OBS</text>
+        <text x="138" y="184" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Audit Telemetry</text>
+        <text x="138" y="200" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">latency · errors</text>
+
+        <rect x="52" y="308" width="172" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="52" y="308" width="172" height="64" rx="6" fill="#2d3142" stroke="#4f5d75" stroke-width="1" fill-opacity="0.05"/>
+        <rect x="60" y="316" width="36" height="12" rx="2" fill="none" stroke="#4f5d75" stroke-width="0.8" stroke-opacity="0.50"/>
+        <text x="78" y="325" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">EVAL</text>
+        <text x="138" y="344" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Golden-Set Runs</text>
+        <text x="138" y="360" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">projects 01–03</text>
+
+        <!-- Readiness Engine nodes -->
+        <rect x="352" y="124" width="256" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="352" y="124" width="256" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="360" y="132" width="40" height="12" rx="2" fill="none" stroke="#2d3142" stroke-width="0.8" stroke-opacity="0.40"/>
+        <text x="380" y="141" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">DASH</text>
+        <text x="480" y="160" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Failure-Mode Triage</text>
+        <text x="480" y="176" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">drift · regressions</text>
+
+        <rect x="352" y="228" width="256" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="352" y="228" width="256" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="360" y="236" width="40" height="12" rx="2" fill="none" stroke="#2d3142" stroke-width="0.8" stroke-opacity="0.40"/>
+        <text x="380" y="245" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">AGG</text>
+        <text x="480" y="264" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Ops Insights Aggregator</text>
+        <text x="480" y="280" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">slo · cost · stp</text>
+
+        <!-- Focal: Release Readiness Gate -->
+        <rect x="352" y="332" width="256" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="352" y="332" width="256" height="64" rx="6" fill="#bf4520" stroke="#bf4520" stroke-width="1" fill-opacity="0.08"/>
+        <rect x="360" y="340" width="40" height="12" rx="2" fill="none" stroke="#bf4520" stroke-width="0.8" stroke-opacity="0.50"/>
+        <text x="380" y="349" fill="#bf4520" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">GATE</text>
+        <text x="480" y="368" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Release Readiness Gate</text>
+        <text x="480" y="384" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">security · failover · sla</text>
+
+        <!-- Right node: Handover -->
+        <rect x="736" y="332" width="184" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="736" y="332" width="184" height="64" rx="6" fill="#4f5d75" stroke="#5a6580" stroke-width="1" fill-opacity="0.10"/>
+        <rect x="744" y="340" width="40" height="12" rx="2" fill="none" stroke="#5a6580" stroke-width="0.8" stroke-opacity="0.40"/>
+        <text x="764" y="349" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SHIP</text>
+        <text x="828" y="368" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Customer Handover</text>
+        <text x="828" y="384" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">runbook · alerts</text>
+
+        <!-- Legend -->
+        <line x1="32" y1="508" x2="928" y2="508" stroke="#2d3142" stroke-width="0.8" stroke-opacity="0.10"/>
+        <text x="32" y="528" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">LEGEND</text>
+
+        <rect x="32" y="544" width="16" height="10" rx="2" fill="#bf4520" stroke="#bf4520" stroke-width="1" fill-opacity="0.08"/>
+        <text x="56" y="553" fill="#4f5d75" font-size="9" font-family="'Geist', system-ui, sans-serif">Release gate</text>
+
+        <rect x="176" y="544" width="16" height="10" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="200" y="553" fill="#4f5d75" font-size="9" font-family="'Geist', system-ui, sans-serif">Planned service</text>
+
+        <rect x="336" y="544" width="16" height="10" rx="2" fill="#2d3142" stroke="#4f5d75" stroke-width="1" fill-opacity="0.05"/>
+        <text x="360" y="553" fill="#4f5d75" font-size="9" font-family="'Geist', system-ui, sans-serif">Telemetry / eval source</text>
+
+        <line x1="544" y1="549" x2="576" y2="549" stroke="#bf4520" stroke-width="1.4" marker-end="url(#d-04-ops-insights-and-ship-arrow-accent)"/>
+        <text x="584" y="553" fill="#4f5d75" font-size="9" font-family="'Geist', system-ui, sans-serif">Ship decision</text>
+
+        <line x1="696" y1="549" x2="728" y2="549" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#d-04-ops-insights-and-ship-arrow)"/>
+        <text x="736" y="553" fill="#4f5d75" font-size="9" font-family="'Geist', system-ui, sans-serif">Ops feedback</text>
+      </svg>
