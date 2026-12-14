@@ -45,9 +45,7 @@ class KnowledgeCopilotService:
         self, *, user_id: str, tenant_id: str = "saint-clare-health"
     ) -> list[PolicyDocument]:
         identity = self.identity_directory.resolve(user_id=user_id, tenant_id=tenant_id)
-        return self.retriever.list_permitted_documents(
-            identity=identity, documents=self.documents
-        )
+        return self.retriever.list_permitted_documents(identity=identity, documents=self.documents)
 
     def answer_query(
         self,

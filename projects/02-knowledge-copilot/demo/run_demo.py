@@ -43,10 +43,7 @@ def main() -> None:
     ]
 
     print("=== Saint Clare Health Knowledge Copilot Demo ===")
-    print(
-        f"Provider: {service.generator.provider_name} | "
-        f"Model: {service.generator.model_name}\n"
-    )
+    print(f"Provider: {service.generator.provider_name} | Model: {service.generator.model_name}\n")
 
     for user_id, query in scenarios:
         resp = service.answer_query(
