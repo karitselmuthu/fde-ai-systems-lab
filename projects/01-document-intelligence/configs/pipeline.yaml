@@ -1,0 +1,22 @@
+client:
+  tenant_id: northwind-mutual
+  name: Northwind Mutual
+
+runtime:
+  provider: mock
+  base_url: http://localhost:11434/v1
+  model: llama3.2
+  timeout_seconds: 15.0
+
+routing:
+  tier1_min_confidence: 0.90
+  tier2_min_confidence: 0.75
+  high_value_threshold_usd: 15000.0
+  require_review_on_bodily_injury: true
+
+acceptance_targets:
+  auto_accepted_tier1_accuracy: 0.98
+  overall_tier1_accuracy: 0.93
+  overall_tier2_accuracy: 0.88
+  uncertain_case_recall: 0.95
+  min_stp_rate: 0.50

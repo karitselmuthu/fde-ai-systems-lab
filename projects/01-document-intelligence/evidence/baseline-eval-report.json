@@ -1,0 +1,94 @@
+{
+  "total_cases": 10,
+  "decision_match_rate": 1.0,
+  "auto_accepted_tier1_accuracy": 1.0,
+  "overall_tier1_accuracy": 1.0,
+  "overall_tier2_accuracy": 1.0,
+  "uncertain_case_recall": 1.0,
+  "stp_rate": 0.5,
+  "passed_acceptance_gate": true,
+  "targets": {
+    "auto_accepted_tier1_accuracy": 0.98,
+    "overall_tier1_accuracy": 0.93,
+    "overall_tier2_accuracy": 0.88,
+    "uncertain_case_recall": 0.95,
+    "min_stp_rate": 0.5
+  },
+  "cases": [
+    {
+      "document_id": "GLD-001",
+      "expected_decision": "auto_accept",
+      "actual_decision": "auto_accept",
+      "reasons": []
+    },
+    {
+      "document_id": "GLD-002",
+      "expected_decision": "auto_accept",
+      "actual_decision": "auto_accept",
+      "reasons": []
+    },
+    {
+      "document_id": "GLD-003",
+      "expected_decision": "auto_accept",
+      "actual_decision": "auto_accept",
+      "reasons": []
+    },
+    {
+      "document_id": "GLD-004",
+      "expected_decision": "auto_accept",
+      "actual_decision": "auto_accept",
+      "reasons": []
+    },
+    {
+      "document_id": "GLD-005",
+      "expected_decision": "auto_accept",
+      "actual_decision": "auto_accept",
+      "reasons": []
+    },
+    {
+      "document_id": "GLD-006",
+      "expected_decision": "human_review",
+      "actual_decision": "human_review",
+      "reasons": [
+        "LOW_TIER1_CONFIDENCE:policy_number",
+        "LOW_TIER1_CONFIDENCE:claimed_amount",
+        "LOW_TIER2_CONFIDENCE:summary",
+        "VALIDATION_WARNING:CONFLICTING_AMOUNTS"
+      ]
+    },
+    {
+      "document_id": "GLD-007",
+      "expected_decision": "human_review",
+      "actual_decision": "human_review",
+      "reasons": [
+        "HIGH_VALUE_CLAIM"
+      ]
+    },
+    {
+      "document_id": "GLD-008",
+      "expected_decision": "human_review",
+      "actual_decision": "human_review",
+      "reasons": [
+        "MISSING_CRITICAL_FIELD:incident_date",
+        "BODILY_INJURY_FLAG"
+      ]
+    },
+    {
+      "document_id": "GLD-009",
+      "expected_decision": "human_review",
+      "actual_decision": "human_review",
+      "reasons": [
+        "VALIDATION_ERROR:INVALID_POLICY_FORMAT",
+        "VALIDATION_ERROR:FUTURE_INCIDENT_DATE"
+      ]
+    },
+    {
+      "document_id": "GLD-010",
+      "expected_decision": "reject",
+      "actual_decision": "reject",
+      "reasons": [
+        "UNREADABLE_DOCUMENT"
+      ]
+    }
+  ]
+}
