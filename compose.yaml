@@ -1,0 +1,108 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: fde-lab-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-fde_lab}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-fde_lab_dev}
+      POSTGRES_DB: ${POSTGRES_DB:-fde_lab}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./deploy/local/postgres-init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-fde_lab} -d ${POSTGRES_DB:-fde_lab}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: fde-lab-ollama
+    profiles: ["local-llm"]
+    ports:
+      - "${OLLAMA_PORT:-11434}:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+
+  mock-customer:
+    build:
+      context: .
+      dockerfile: deploy/local/Dockerfile.service
+    container_name: fde-lab-mock-customer
+    command: ["uvicorn", "shared.mock_customer.app:app", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-fde_lab}:${POSTGRES_PASSWORD:-fde_lab_dev}@postgres:5432/${POSTGRES_DB:-fde_lab}
+      LLM_PROVIDER: ${LLM_PROVIDER:-mock}
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  doc-intel:
+    build:
+      context: .
+      dockerfile: deploy/local/Dockerfile.service
+    container_name: fde-lab-doc-intel
+    command: ["uvicorn", "projects.01-document-intelligence.src.app:app", "--host", "0.0.0.0", "--port", "8001"]
+    environment:
+      LLM_PROVIDER: ${LLM_PROVIDER:-mock}
+      LLM_BASE_URL: ${LLM_BASE_URL:-http://ollama:11434/v1}
+      LLM_MODEL: ${LLM_MODEL:-llama3.2}
+      MOCK_CUSTOMER_URL: http://mock-customer:8000
+    ports:
+      - "8001:8001"
+    depends_on:
+      - mock-customer
+
+  knowledge-copilot:
+    build:
+      context: .
+      dockerfile: deploy/local/Dockerfile.service
+    container_name: fde-lab-knowledge-copilot
+    command: ["uvicorn", "projects.02-knowledge-copilot.src.app:app", "--host", "0.0.0.0", "--port", "8002"]
+    environment:
+      LLM_PROVIDER: ${LLM_PROVIDER:-mock}
+      LLM_BASE_URL: ${LLM_BASE_URL:-http://ollama:11434/v1}
+      LLM_MODEL: ${LLM_MODEL:-llama3.2}
+      MOCK_CUSTOMER_URL: http://mock-customer:8000
+    ports:
+      - "8002:8002"
+    depends_on:
+      - mock-customer
+
+  workflow-agent:
+    build:
+      context: .
+      dockerfile: deploy/local/Dockerfile.service
+    container_name: fde-lab-workflow-agent
+    command: ["uvicorn", "projects.03-workflow-agent.src.app:app", "--host", "0.0.0.0", "--port", "8003"]
+    environment:
+      LLM_PROVIDER: ${LLM_PROVIDER:-mock}
+      LLM_BASE_URL: ${LLM_BASE_URL:-http://ollama:11434/v1}
+      LLM_MODEL: ${LLM_MODEL:-llama3.2}
+      MOCK_CUSTOMER_URL: http://mock-customer:8000
+    ports:
+      - "8003:8003"
+    depends_on:
+      - mock-customer
+
+  ops-insights:
+    build:
+      context: .
+      dockerfile: deploy/local/Dockerfile.service
+    container_name: fde-lab-ops-insights
+    command: ["uvicorn", "projects.04-ops-insights-and-ship.src.app:app", "--host", "0.0.0.0", "--port", "8004"]
+    environment:
+      LLM_PROVIDER: ${LLM_PROVIDER:-mock}
+      MOCK_CUSTOMER_URL: http://mock-customer:8000
+    ports:
+      - "8004:8004"
+    depends_on:
+      - mock-customer
+
+volumes:
+  pgdata:
+  ollama_data:
