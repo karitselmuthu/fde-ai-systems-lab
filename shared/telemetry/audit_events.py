@@ -29,6 +29,19 @@ def redact_pii(value: Any) -> Any:
     return value
 
 
+def extract_token_usage(raw_payload: dict[str, Any]) -> dict[str, int]:
+    """Normalize integer token usage counters from OpenAI-compatible responses."""
+    usage = raw_payload.get("usage")
+    if not isinstance(usage, dict):
+        return {}
+    normalized: dict[str, int] = {}
+    for key in ("prompt_tokens", "completion_tokens", "total_tokens"):
+        val = usage.get(key)
+        if isinstance(val, int) and not isinstance(val, bool) and val >= 0:
+            normalized[key] = val
+    return normalized
+
+
 class InMemoryAuditLog:
     """Simple append-only audit sink with PII redaction for local runs and CI."""
 

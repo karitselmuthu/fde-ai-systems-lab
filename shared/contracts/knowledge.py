@@ -76,3 +76,4 @@ class KnowledgeQueryResponse(BaseModel):
     retrieved_chunk_count: int = 0
     denied_match_count: int = 0
     latency_ms: float = 0.0
+    token_usage: dict[str, int] = Field(default_factory=dict)

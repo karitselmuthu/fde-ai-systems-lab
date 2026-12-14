@@ -66,6 +66,7 @@ class ClaimProcessingResult(BaseModel):
     review_reasons: list[str] = Field(default_factory=list)
     review_item_id: str | None = None
     latency_ms: float = 0.0
+    token_usage: dict[str, int] = Field(default_factory=dict)
 
 
 class ReviewQueueItem(BaseModel):
