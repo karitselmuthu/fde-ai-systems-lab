@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 from pathlib import Path
 from typing import Any
 
@@ -56,6 +57,7 @@ def create_app(pipeline: DocumentIntelligencePipeline | None = None) -> Any:
     app = FastAPI(
         title="Northwind Mutual Document Intelligence Service",
         version="0.1.0",
+        root_path=os.getenv("ROOT_PATH", "").rstrip("/"),
     )
 
     @app.get("/", response_class=HTMLResponse, include_in_schema=False)

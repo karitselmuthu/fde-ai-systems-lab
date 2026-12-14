@@ -456,8 +456,8 @@
       <nav class="meta-bar" aria-label="Service status and API links">
         <span class="pill" id="health-pill">Loading runtime...</span>
         <span class="pill" id="threshold-pill">Tier1 &gt;= 0.90 · Cap $15,000</span>
-        <a class="pill pill-link" href="/docs" target="_blank" rel="noopener">Swagger UI (/docs)</a>
-        <a class="pill pill-link" href="/redoc" target="_blank" rel="noopener">ReDoc (/redoc)</a>
+        <a class="pill pill-link" href="docs" target="_blank" rel="noopener">Swagger UI (/docs)</a>
+        <a class="pill pill-link" href="redoc" target="_blank" rel="noopener">ReDoc (/redoc)</a>
       </nav>
     </div>
   </header>
@@ -569,6 +569,8 @@
     let lastRawText = "";
     let activeSpan = "";
 
+    const API_BASE = window.location.pathname.replace(/\/+$/, "");
+
     function escapeHtml(text) {
       return String(text)
         .replace(/&/g, "&amp;")
@@ -601,7 +603,7 @@
     }
 
     async function loadHealth() {
-      const res = await fetch("/health");
+      const res = await fetch(`${API_BASE}/health`);
       const data = await res.json();
       document.getElementById("health-pill").textContent =
         `provider=${data.provider} · model=${data.model}`;
@@ -610,7 +612,7 @@
     }
 
     async function loadSamples() {
-      const res = await fetch("/v1/claims/samples");
+      const res = await fetch(`${API_BASE}/v1/claims/samples`);
       samples = await res.json();
       const container = document.getElementById("sample-chips");
       container.innerHTML = "";
@@ -715,7 +717,7 @@
     }
 
     async function submitClaim(docPayload) {
-      const res = await fetch("/v1/claims/extract", {
+      const res = await fetch(`${API_BASE}/v1/claims/extract`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(docPayload)
@@ -730,10 +732,10 @@
       const status = document.getElementById("review-filter").value;
       const qs = new URLSearchParams({ tenant_id: TENANT_ID });
       if (status) qs.set("status", status);
-      const res = await fetch(`/v1/reviews?${qs.toString()}`);
+      const res = await fetch(`${API_BASE}/v1/reviews?${qs.toString()}`);
       const items = await res.json();
 
-      const pendingRes = await fetch(`/v1/reviews?tenant_id=${TENANT_ID}&status=pending`);
+      const pendingRes = await fetch(`${API_BASE}/v1/reviews?tenant_id=${TENANT_ID}&status=pending`);
       const pendingItems = await pendingRes.json();
       document.getElementById("review-count").textContent = pendingItems.length;
 
@@ -803,7 +805,7 @@
             });
           }
 
-          await fetch(`/v1/reviews/${reviewId}/resolve`, {
+          await fetch(`${API_BASE}/v1/reviews/${reviewId}/resolve`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
@@ -821,7 +823,7 @@
     }
 
     async function refreshAudit() {
-      const res = await fetch(`/v1/audit-events?tenant_id=${TENANT_ID}`);
+      const res = await fetch(`${API_BASE}/v1/audit-events?tenant_id=${TENANT_ID}`);
       const events = await res.json();
       document.getElementById("audit-count").textContent = events.length;
       const container = document.getElementById("audit-content");

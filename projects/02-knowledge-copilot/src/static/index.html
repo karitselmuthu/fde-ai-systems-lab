@@ -309,8 +309,8 @@
       <nav class="meta-bar" aria-label="Service status and API links">
         <span class="pill" id="health-pill">Loading runtime...</span>
         <span class="pill" id="retrieval-pill">min_score &gt;= 0.25</span>
-        <a class="pill pill-link" href="/docs" target="_blank" rel="noopener">Swagger UI (/docs)</a>
-        <a class="pill pill-link" href="/redoc" target="_blank" rel="noopener">ReDoc (/redoc)</a>
+        <a class="pill pill-link" href="docs" target="_blank" rel="noopener">Swagger UI (/docs)</a>
+        <a class="pill pill-link" href="redoc" target="_blank" rel="noopener">ReDoc (/redoc)</a>
       </nav>
     </div>
   </header>
@@ -369,6 +369,7 @@
   </main>
 
   <script>
+    const API_BASE = window.location.pathname.replace(/\/+$/, "");
     const TENANT_ID = "saint-clare-health";
     let identities = [];
 
@@ -381,14 +382,14 @@
     }
 
     async function loadHealth() {
-      const res = await fetch("/health");
+      const res = await fetch(`${API_BASE}/health`);
       const data = await res.json();
       document.getElementById("health-pill").textContent = `provider=${data.provider} · model=${data.model}`;
       document.getElementById("retrieval-pill").textContent = `min_score >= ${data.min_retrieval_score} · top_k=${data.top_k}`;
     }
 
     async function loadIdentities() {
-      const res = await fetch(`/v1/copilot/identities?tenant_id=${TENANT_ID}`);
+      const res = await fetch(`${API_BASE}/v1/copilot/identities?tenant_id=${TENANT_ID}`);
       identities = await res.json();
       const select = document.getElementById("user-select");
       select.innerHTML = identities
@@ -406,7 +407,7 @@
           <div class="chip-list">${user.allowed_acl_groups.map(g => `<span class="chip">${escapeHtml(g)}</span>`).join("")}</div>
         `;
       }
-      const res = await fetch(`/v1/copilot/documents?user_id=${encodeURIComponent(userId)}&tenant_id=${TENANT_ID}`);
+      const res = await fetch(`${API_BASE}/v1/copilot/documents?user_id=${encodeURIComponent(userId)}&tenant_id=${TENANT_ID}`);
       const docs = await res.json();
       document.getElementById("doc-count").textContent = docs.length;
       const docsEl = document.getElementById("docs-content");
@@ -448,7 +449,7 @@
     }
 
     async function refreshAudit() {
-      const res = await fetch(`/v1/audit-events?tenant_id=${TENANT_ID}`);
+      const res = await fetch(`${API_BASE}/v1/audit-events?tenant_id=${TENANT_ID}`);
       const events = await res.json();
       document.getElementById("audit-count").textContent = events.length;
       const container = document.getElementById("audit-content");
@@ -490,7 +491,7 @@
       e.preventDefault();
       const statusEl = document.getElementById("query-status");
       statusEl.textContent = "Checking ACLs, retrieving policies, and verifying citations...";
-      const res = await fetch("/v1/copilot/query", {
+      const res = await fetch(`${API_BASE}/v1/copilot/query`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
