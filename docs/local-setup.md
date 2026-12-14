@@ -57,9 +57,24 @@ LLM_PROVIDER=openai_compatible LLM_BASE_URL=http://localhost:11434/v1 LLM_MODEL=
 Or run the FastAPI service + Web UI directly (`http://localhost:8001/` for the Claims Intake & Review Workbench, `http://localhost:8001/docs` for Swagger UI):
 
 ```bash
+# Deterministic mock mode (no Ollama required)
+LLM_PROVIDER=mock uv run uvicorn src.app:app --app-dir projects/01-document-intelligence --reload --port 8001
+
+# Or live local Ollama mode
 LLM_PROVIDER=openai_compatible LLM_BASE_URL=http://localhost:11434/v1 LLM_MODEL=llama3.2 \
   uv run uvicorn src.app:app --app-dir projects/01-document-intelligence --reload --port 8001
 ```
+
+### Web UI Local Testing Checklist (`http://localhost:8001/`)
+
+1. **Runtime & Threshold Check:** Open `http://localhost:8001/` and verify the header pills show `provider=mock` (or `openai_compatible`), `Tier1 >= 0.90`, `Cap $15,000`, plus working links to **Swagger UI (`/docs`)** and **ReDoc (`/redoc`)**.
+2. **Sample Claim Intake & Routing:** Click **Process All 6 Samples** (or select individual sample chips `CLM-1001`–`CLM-1006` and click **Extract & Route Claim**):
+   - `CLM-1001` / `CLM-1006` -> `auto_accept`
+   - `CLM-1002` / `CLM-1003` / `CLM-1004` -> `human_review` with explicit `review_reasons`
+   - `CLM-1005` -> `reject` (`UNREADABLE_DOCUMENT`)
+3. **Evidence Span Highlighting:** Click any row in the **Extraction & Routing** field table and verify the verbatim `evidence_span` highlights inside the **Source Evidence Preview** box.
+4. **Human Review Queue Resolution:** Switch to the **Human Review Queue (3)** tab, edit fields on `CLM-1002` (e.g., verify `NM-AU-771204`) and click **Save Corrections**, or approve `CLM-1003` via **Approve As-Is**.
+5. **PII Redaction in Audit Events:** Switch to the **Audit Events** tab and confirm emails, phone numbers, and SSNs appear as `[REDACTED_EMAIL]`, `[REDACTED_PHONE]`, and `[REDACTED_SSN]`.
 
 ### Option B: Docker Compose (`Postgres + pgvector + Ollama`)
 

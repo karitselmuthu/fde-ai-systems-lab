@@ -10,12 +10,12 @@ A local-first engineering lab and Forward Deployed Engineer (FDE) reference plat
 
 ## Project Portfolio
 
-| Project | Status | Simulated Client | FDE Focus | README |
-|---|---|---|---|---|
-| `01-document-intelligence` | **Active (Implemented)** | Northwind Mutual | Map claims work, agree field-accuracy goals, define uncertain-case review | [Project 01 README](projects/01-document-intelligence/README.md) |
-| `02-knowledge-copilot` | Planned | *TBD* | Grounded RAG, tenant ACL filtering, citation enforcement, refusal behavior | [Project 02 README](projects/02-knowledge-copilot/README.md) |
-| `03-workflow-agent` | Planned | *TBD* | Policy guardrails, typed tool execution, human approval queue integration | [Project 03 README](projects/03-workflow-agent/README.md) |
-| `04-ops-insights-and-ship` | Planned | *TBD* | Telemetry aggregation, golden-set regression gates, handover runbooks | [Project 04 README](projects/04-ops-insights-and-ship/README.md) |
+| Project | Status | Simulated Client | FDE Focus | Local UI / API | README |
+|---|---|---|---|---|---|
+| `01-document-intelligence` | **Active (Implemented)** | Northwind Mutual | Map claims work, agree field-accuracy goals, define uncertain-case review | Web UI (`:8001/`) + Swagger (`:8001/docs`) | [Project 01 README](projects/01-document-intelligence/README.md) |
+| `02-knowledge-copilot` | Planned | *TBD* | Grounded RAG, tenant ACL filtering, citation enforcement, refusal behavior | Planned FastAPI Web UI + Swagger (`:8002`) | [Project 02 README](projects/02-knowledge-copilot/README.md) |
+| `03-workflow-agent` | Planned | *TBD* | Policy guardrails, typed tool execution, human approval queue integration | Planned FastAPI Web UI + Swagger (`:8003`) | [Project 03 README](projects/03-workflow-agent/README.md) |
+| `04-ops-insights-and-ship` | Planned | *TBD* | Telemetry aggregation, golden-set regression gates, handover runbooks | Planned FastAPI Web UI + Swagger (`:8004`) | [Project 04 README](projects/04-ops-insights-and-ship/README.md) |
 
 ## Architecture & Principles
 
@@ -40,4 +40,9 @@ uv sync --all-extras
 python3 projects/01-document-intelligence/demo/run_demo.py
 python3 projects/01-document-intelligence/eval/evaluate.py
 python3 -m unittest discover -s projects/01-document-intelligence/tests -p "test_*.py" -v
+
+# Launch Project 01 Web UI (http://localhost:8001/) and Swagger UI (http://localhost:8001/docs)
+LLM_PROVIDER=mock uv run uvicorn src.app:app --app-dir projects/01-document-intelligence --reload --port 8001
 ```
+
+See [docs/local-setup.md](docs/local-setup.md) for the Two-Tier Local Testing Workflow and Web UI testing checklist.
