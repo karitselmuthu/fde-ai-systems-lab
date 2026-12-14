@@ -26,7 +26,7 @@ A local-first engineering lab and Forward Deployed Engineer (FDE) reference plat
 
 ## Repository Layout
 
-- `docs/` — Program map, architecture, local setup, cost boundaries, testing strategy, FDE playbook, engagement templates, and `diagrams/` (`.html` + exported `.svg`).
+- `docs/` — Program map, architecture, local setup, cost boundaries, testing strategy, DevSecOps AST/CWPP guide ([docs/security-and-devsecops.md](docs/security-and-devsecops.md)), FDE playbook, engagement templates, and `diagrams/` (`.html` + exported `.svg`).
 - `shared/` — Shared Pydantic contracts, mock customer services (`approvals/`, `document_portal/`, `identity/`, `ticketing/`, `operations_api/`), telemetry utilities, synthetic domain datasets, and evaluation golden sets ([shared/data/README.md](shared/data/README.md)).
 - `projects/` — Four progressive FDE AI system implementations (`01` through `04`).
 - `tests/` — Unit, integration, security, failover, and acceptance test suites.

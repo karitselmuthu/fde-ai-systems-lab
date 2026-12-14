@@ -1,4 +1,4 @@
-.PHONY: help setup lint typecheck test test-unit test-integration test-security test-failover test-acceptance up down logs clean
+.PHONY: help setup lint typecheck security test test-unit test-integration test-security test-failover test-acceptance up down logs clean
 
 PYTHON ?= uv run python
 PYTEST ?= uv run pytest
@@ -8,6 +8,7 @@ help:
 	@echo "FDE AI Systems Lab targets:"
 	@echo "  make setup            Install Python dependencies via uv"
 	@echo "  make lint             Run ruff lint and format checks"
+	@echo "  make security         Run SAST (bandit) and SCA (pip-audit) scans"
 	@echo "  make test             Run all test suites (mock LLM mode)"
 	@echo "  make test-unit        Run unit tests"
 	@echo "  make test-integration Run integration tests"
@@ -27,6 +28,10 @@ lint:
 
 typecheck:
 	uv run mypy shared projects
+
+security:
+	uv run bandit -c pyproject.toml -r shared projects -ll -ii
+	uv run pip-audit --skip-editable
 
 test:
 	LLM_PROVIDER=mock $(PYTEST) -q

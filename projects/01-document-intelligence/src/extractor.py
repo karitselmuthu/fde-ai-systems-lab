@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import re
 import urllib.error
+import urllib.parse
 import urllib.request
 from abc import ABC, abstractmethod
 
@@ -124,7 +125,11 @@ class OpenAICompatibleClaimExtractor(BaseClaimExtractor):
     def __init__(self, runtime: RuntimeConfig) -> None:
         self.provider_name = "openai_compatible"
         self.model_name = runtime.model
-        self._base_url = runtime.base_url.rstrip("/")
+        base_url = runtime.base_url.rstrip("/")
+        parsed = urllib.parse.urlparse(base_url)
+        if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+            raise ValueError(f"Unsupported LLM_BASE_URL scheme or host: {base_url}")
+        self._base_url = base_url
         self._api_key = runtime.api_key
         self._timeout = runtime.timeout_seconds
 
@@ -155,7 +160,9 @@ class OpenAICompatibleClaimExtractor(BaseClaimExtractor):
             method="POST",
         )
         try:
-            with urllib.request.urlopen(req, timeout=self._timeout) as resp:
+            with urllib.request.urlopen(  # nosec B310 # noqa: S310
+                req, timeout=self._timeout
+            ) as resp:
                 raw_payload = json.loads(resp.read().decode("utf-8"))
         except (urllib.error.URLError, TimeoutError, OSError) as exc:
             raise ExtractionError(f"LLM runtime unreachable: {exc}") from exc

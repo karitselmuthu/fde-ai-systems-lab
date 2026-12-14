@@ -33,10 +33,20 @@ services:
     container_name: fde-lab-mock-customer
     command: ["uvicorn", "shared.mock_customer.app:app", "--host", "0.0.0.0", "--port", "8000"]
     environment:
+      PORT: "8000"
       DATABASE_URL: postgresql://${POSTGRES_USER:-fde_lab}:${POSTGRES_PASSWORD:-fde_lab_dev}@postgres:5432/${POSTGRES_DB:-fde_lab}
       LLM_PROVIDER: ${LLM_PROVIDER:-mock}
     ports:
       - "8000:8000"
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    mem_limit: 512m
+    pids_limit: 128
     depends_on:
       postgres:
         condition: service_healthy
@@ -48,6 +58,7 @@ services:
     container_name: fde-lab-doc-intel
     command: ["uvicorn", "src.app:app", "--app-dir", "projects/01-document-intelligence", "--host", "0.0.0.0", "--port", "8001"]
     environment:
+      PORT: "8001"
       PYTHONPATH: /app:/app/projects/01-document-intelligence
       LLM_PROVIDER: ${LLM_PROVIDER:-mock}
       LLM_BASE_URL: ${LLM_BASE_URL:-http://ollama:11434/v1}
@@ -55,6 +66,15 @@ services:
       MOCK_CUSTOMER_URL: http://mock-customer:8000
     ports:
       - "8001:8001"
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    mem_limit: 512m
+    pids_limit: 128
     depends_on:
       - mock-customer
 
@@ -65,6 +85,7 @@ services:
     container_name: fde-lab-knowledge-copilot
     command: ["uvicorn", "src.app:app", "--app-dir", "projects/02-knowledge-copilot", "--host", "0.0.0.0", "--port", "8002"]
     environment:
+      PORT: "8002"
       PYTHONPATH: /app:/app/projects/02-knowledge-copilot
       LLM_PROVIDER: ${LLM_PROVIDER:-mock}
       LLM_BASE_URL: ${LLM_BASE_URL:-http://ollama:11434/v1}
@@ -72,6 +93,15 @@ services:
       MOCK_CUSTOMER_URL: http://mock-customer:8000
     ports:
       - "8002:8002"
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    mem_limit: 512m
+    pids_limit: 128
     depends_on:
       - mock-customer
 
@@ -82,6 +112,7 @@ services:
     container_name: fde-lab-workflow-agent
     command: ["uvicorn", "src.app:app", "--app-dir", "projects/03-workflow-agent", "--host", "0.0.0.0", "--port", "8003"]
     environment:
+      PORT: "8003"
       PYTHONPATH: /app:/app/projects/03-workflow-agent
       LLM_PROVIDER: ${LLM_PROVIDER:-mock}
       LLM_BASE_URL: ${LLM_BASE_URL:-http://ollama:11434/v1}
@@ -89,6 +120,15 @@ services:
       MOCK_CUSTOMER_URL: http://mock-customer:8000
     ports:
       - "8003:8003"
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    mem_limit: 512m
+    pids_limit: 128
     depends_on:
       - mock-customer
 
@@ -99,11 +139,21 @@ services:
     container_name: fde-lab-ops-insights
     command: ["uvicorn", "src.app:app", "--app-dir", "projects/04-ops-insights-and-ship", "--host", "0.0.0.0", "--port", "8004"]
     environment:
+      PORT: "8004"
       PYTHONPATH: /app:/app/projects/04-ops-insights-and-ship
       LLM_PROVIDER: ${LLM_PROVIDER:-mock}
       MOCK_CUSTOMER_URL: http://mock-customer:8000
     ports:
       - "8004:8004"
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    mem_limit: 512m
+    pids_limit: 128
     depends_on:
       - mock-customer
 

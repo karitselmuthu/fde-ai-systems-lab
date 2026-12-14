@@ -42,4 +42,5 @@ python3 -m unittest discover -s projects/01-document-intelligence/tests -p "test
 1. **Zero silent claim drops:** Any runtime extraction failure must route to `human_review` (`failover` tier).
 2. **Strict tenant boundary:** Cross-tenant reads or resolutions must raise `PermissionError` / HTTP `403` (`security` tier).
 3. **Golden-set threshold enforcement:** Changes to prompts, thresholds, or validators must pass `acceptance` targets before merging.
+4. **DevSecOps AST & CWPP gates:** All changes must pass SAST (`Ruff S`, `Bandit`, `Semgrep`), SCA (`pip-audit`, `Trivy`), Container Security (`Hadolint`, `Trivy`), and CWPP posture checks ([docs/security-and-devsecops.md](security-and-devsecops.md)).
 

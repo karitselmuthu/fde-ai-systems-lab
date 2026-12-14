@@ -1,0 +1,48 @@
+# Local CWPP (Falco) Runtime Detection Rules for FDE AI Systems Lab containers.
+# Usage (Linux host with Falco installed):
+#   falco -r deploy/local/cwpp/falco-rules.yaml
+
+- list: fde_lab_containers
+  items:
+    - fde-lab-doc-intel
+    - fde-lab-knowledge-copilot
+    - fde-lab-workflow-agent
+    - fde-lab-ops-insights
+    - fde-lab-mock-customer
+
+- rule: FDE Lab Unexpected Shell Spawn in Service Container
+  desc: Detect interactive or subshell execution inside Python AI service containers
+  condition: >
+    spawned_process and container
+    and container.name in (fde_lab_containers)
+    and proc.name in (sh, bash, dash, zsh, ash)
+  output: >
+    Unexpected shell spawned in FDE service container
+    (container=%container.name user=%user.name cmdline=%proc.cmdline parent=%proc.pname)
+  priority: WARNING
+  tags: [cwpp, runtime, container, mitre_execution]
+
+- rule: FDE Lab Sensitive System File Read
+  desc: Detect attempts to read host/container shadow or SSH key files inside AI services
+  condition: >
+    open_read and container
+    and container.name in (fde_lab_containers)
+    and (fd.name = /etc/shadow or fd.name startswith /root/.ssh)
+  output: >
+    Sensitive file read attempt inside FDE service container
+    (container=%container.name file=%fd.name proc=%proc.name user=%user.name)
+  priority: CRITICAL
+  tags: [cwpp, runtime, credential_access]
+
+- rule: FDE Lab Write Outside Tmpfs
+  desc: Detect filesystem writes outside /tmp when read-only rootfs should be enforced
+  condition: >
+    open_write and container
+    and container.name in (fde_lab_containers)
+    and not fd.name startswith /tmp
+    and not fd.name startswith /dev/
+  output: >
+    Unexpected write outside /tmp in FDE service container
+    (container=%container.name file=%fd.name proc=%proc.name)
+  priority: ERROR
+  tags: [cwpp, runtime, integrity]

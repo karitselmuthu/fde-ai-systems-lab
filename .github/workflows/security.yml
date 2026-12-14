@@ -1,0 +1,150 @@
+name: Security (SAST · SCA · Container · CWPP)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "0 6 * * 1"
+
+jobs:
+  sast:
+    name: SAST (Ruff S · Bandit · Semgrep)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.2
+
+      - name: Install dependencies
+        run: uv sync --all-extras
+
+      - name: Run Ruff security and lint checks
+        run: uv run ruff check .
+
+      - name: Run Bandit Python SAST
+        run: uv run bandit -c pyproject.toml -r shared projects -ll -ii
+
+      - name: Run Semgrep SAST
+        run: |
+          uv tool run --from semgrep semgrep scan \
+            --config p/python \
+            --config p/secrets \
+            --metrics=off \
+            --error \
+            shared projects
+
+  sca:
+    name: SCA (pip-audit · Trivy FS & Secrets)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.2
+
+      - name: Install dependencies
+        run: uv sync --all-extras
+
+      - name: Run pip-audit dependency vulnerability scan
+        run: uv run pip-audit --skip-editable
+
+      - name: Run Trivy filesystem vulnerability and secret scan
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: "fs"
+          scan-ref: "."
+          scanners: "vuln,secret"
+          severity: "HIGH,CRITICAL"
+          ignore-unfixed: true
+          exit-code: "1"
+
+  container-and-cwpp:
+    name: Container Security & CWPP Posture
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.2
+
+      - name: Install dependencies
+        run: uv sync --all-extras
+
+      - name: Lint Dockerfile with Hadolint
+        run: docker run --rm -i ghcr.io/hadolint/hadolint:latest < deploy/local/Dockerfile.service
+
+      - name: Scan Docker and Kubernetes configs with Trivy
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: "config"
+          scan-ref: "."
+          severity: "HIGH,CRITICAL"
+          exit-code: "1"
+
+      - name: Build local service container image
+        run: docker build -f deploy/local/Dockerfile.service -t fde-lab-service:ci .
+
+      - name: Scan service container image with Trivy
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: "image"
+          image-ref: "fde-lab-service:ci"
+          severity: "CRITICAL"
+          ignore-unfixed: true
+          exit-code: "1"
+
+      - name: Verify CWPP container hardening and runtime policy files
+        run: |
+          uv run python - <<'PY'
+          from pathlib import Path
+          import yaml
+
+          dockerfile = Path("deploy/local/Dockerfile.service").read_text(encoding="utf-8")
+          assert "\nUSER app\n" in dockerfile, "Dockerfile must run as non-root USER app"
+          assert "HEALTHCHECK " in dockerfile, "Dockerfile must define a HEALTHCHECK"
+
+          compose = yaml.safe_load(Path("compose.yaml").read_text(encoding="utf-8"))
+          for svc_name in (
+              "mock-customer",
+              "doc-intel",
+              "knowledge-copilot",
+              "workflow-agent",
+              "ops-insights",
+          ):
+              svc = compose["services"][svc_name]
+              assert svc.get("read_only") is True, f"{svc_name} missing read_only: true"
+              assert "no-new-privileges:true" in svc.get("security_opt", []), (
+                  f"{svc_name} missing no-new-privileges:true"
+              )
+              assert "ALL" in svc.get("cap_drop", []), f"{svc_name} missing cap_drop: ALL"
+
+          falco = yaml.safe_load(Path("deploy/local/cwpp/falco-rules.yaml").read_text(encoding="utf-8"))
+          assert isinstance(falco, list) and len(falco) >= 3, "Expected Falco rules"
+
+          kyverno = yaml.safe_load(
+              Path("deploy/cloud-optional/cwpp/workload-policy.yaml").read_text(encoding="utf-8")
+          )
+          assert kyverno["kind"] == "ClusterPolicy"
+          print("CWPP runtime posture and policy files verified.")
+          PY

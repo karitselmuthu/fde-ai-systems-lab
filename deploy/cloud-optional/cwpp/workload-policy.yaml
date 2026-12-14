@@ -1,0 +1,37 @@
+# Opt-in Cloud/Kubernetes CWPP Policy Baseline (Kyverno + Pod Security Standard)
+# Note: No cloud deployment occurs by default. Apply only when deploying to Kubernetes.
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: fde-lab-cwpp-workload-hardening
+  annotations:
+    policies.kyverno.io/title: FDE Lab CWPP Workload Protection Baseline
+    policies.kyverno.io/category: CWPP / Pod Security
+    policies.kyverno.io/severity: high
+spec:
+  validationFailureAction: Enforce
+  background: true
+  rules:
+    - name: require-non-root-and-readonly-rootfs
+      match:
+        any:
+          - resources:
+              kinds:
+                - Pod
+              namespaces:
+                - fde-lab-*
+      validate:
+        message: "CWPP policy requires non-root user, readOnlyRootFilesystem, and all Linux capabilities dropped."
+        pattern:
+          spec:
+            securityContext:
+              runAsNonRoot: true
+              seccompProfile:
+                type: RuntimeDefault
+            containers:
+              - securityContext:
+                  allowPrivilegeEscalation: false
+                  readOnlyRootFilesystem: true
+                  capabilities:
+                    drop:
+                      - ALL

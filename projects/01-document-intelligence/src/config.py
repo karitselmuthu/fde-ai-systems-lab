@@ -18,7 +18,7 @@ class RuntimeConfig(BaseModel):
     provider: str = "mock"
     base_url: str = "http://localhost:11434/v1"
     model: str = "llama3.2"
-    api_key: str = "ollama"
+    api_key: str = ""
     timeout_seconds: float = 15.0
 
 
