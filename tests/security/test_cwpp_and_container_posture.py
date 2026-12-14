@@ -25,7 +25,7 @@ class TestCWPPAndSchemeHardening(unittest.TestCase):
         dockerfile = (REPO_ROOT / "deploy" / "local" / "Dockerfile.service").read_text(
             encoding="utf-8"
         )
-        self.assertIn("\nUSER app\n", dockerfile)
+        self.assertIn("\nUSER 10001:10001\n", dockerfile)
         self.assertIn("HEALTHCHECK ", dockerfile)
 
     def test_compose_services_enforce_cwpp_least_privilege(self) -> None:

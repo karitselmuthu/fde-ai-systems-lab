@@ -150,7 +150,7 @@ class OpenAICompatibleClaimExtractor(BaseClaimExtractor):
                 {"role": "user", "content": document.raw_text},
             ],
         }
-        req = urllib.request.Request(
+        req = urllib.request.Request(  # noqa: S310
             f"{self._base_url}/chat/completions",
             data=json.dumps(body).encode("utf-8"),
             headers={

@@ -121,7 +121,7 @@ jobs:
           import yaml
 
           dockerfile = Path("deploy/local/Dockerfile.service").read_text(encoding="utf-8")
-          assert "\nUSER app\n" in dockerfile, "Dockerfile must run as non-root USER app"
+          assert "\nUSER 10001:10001\n" in dockerfile, "Dockerfile must run as non-root USER 10001:10001"
           assert "HEALTHCHECK " in dockerfile, "Dockerfile must define a HEALTHCHECK"
 
           compose = yaml.safe_load(Path("compose.yaml").read_text(encoding="utf-8"))
