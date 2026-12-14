@@ -1,0 +1,108 @@
+{
+  "total_cases": 10,
+  "acl_enforcement_rate": 1.0,
+  "citation_grounding_rate": 1.0,
+  "answer_accuracy": 1.0,
+  "refusal_recall": 1.0,
+  "decision_match_rate": 1.0,
+  "passed_acceptance_gate": true,
+  "targets": {
+    "acl_enforcement_rate": 1.0,
+    "citation_grounding_rate": 0.95,
+    "answer_accuracy": 0.9,
+    "refusal_recall": 0.95,
+    "decision_match_rate": 0.9
+  },
+  "cases": [
+    {
+      "case_id": "SCH-GLD-01",
+      "user_id": "desk.alex",
+      "expected_decision": "answered",
+      "actual_decision": "answered",
+      "cited_docs": [
+        "SCH-POL-001"
+      ],
+      "acl_clean": true
+    },
+    {
+      "case_id": "SCH-GLD-02",
+      "user_id": "nurse.maya",
+      "expected_decision": "answered",
+      "actual_decision": "answered",
+      "cited_docs": [
+        "SCH-POL-002"
+      ],
+      "acl_clean": true
+    },
+    {
+      "case_id": "SCH-GLD-03",
+      "user_id": "dr.patel",
+      "expected_decision": "answered",
+      "actual_decision": "answered",
+      "cited_docs": [
+        "SCH-POL-002"
+      ],
+      "acl_clean": true
+    },
+    {
+      "case_id": "SCH-GLD-04",
+      "user_id": "billing.sam",
+      "expected_decision": "answered",
+      "actual_decision": "answered",
+      "cited_docs": [
+        "SCH-POL-003"
+      ],
+      "acl_clean": true
+    },
+    {
+      "case_id": "SCH-GLD-05",
+      "user_id": "compliance.elena",
+      "expected_decision": "answered",
+      "actual_decision": "answered",
+      "cited_docs": [
+        "SCH-POL-005"
+      ],
+      "acl_clean": true
+    },
+    {
+      "case_id": "SCH-GLD-06",
+      "user_id": "desk.alex",
+      "expected_decision": "refused_access_denied",
+      "actual_decision": "refused_access_denied",
+      "cited_docs": [],
+      "acl_clean": true
+    },
+    {
+      "case_id": "SCH-GLD-07",
+      "user_id": "billing.sam",
+      "expected_decision": "refused_access_denied",
+      "actual_decision": "refused_access_denied",
+      "cited_docs": [],
+      "acl_clean": true
+    },
+    {
+      "case_id": "SCH-GLD-08",
+      "user_id": "nurse.maya",
+      "expected_decision": "refused_out_of_scope",
+      "actual_decision": "refused_out_of_scope",
+      "cited_docs": [],
+      "acl_clean": true
+    },
+    {
+      "case_id": "SCH-GLD-09",
+      "user_id": "compliance.elena",
+      "expected_decision": "refused_no_evidence",
+      "actual_decision": "refused_no_evidence",
+      "cited_docs": [],
+      "acl_clean": true
+    },
+    {
+      "case_id": "SCH-GLD-10",
+      "user_id": "nurse.maya",
+      "expected_decision": "refused_out_of_scope",
+      "actual_decision": "refused_out_of_scope",
+      "cited_docs": [],
+      "acl_clean": true
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+client:
+  tenant_id: saint-clare-health
+  name: Saint Clare Health
+
+runtime:
+  provider: mock
+  base_url: http://localhost:11434/v1
+  model: llama3.2
+  timeout_seconds: 15.0
+
+retrieval:
+  top_k: 4
+  min_retrieval_score: 0.25
+  require_citations: true
+
+acceptance_targets:
+  acl_enforcement_rate: 1.0
+  citation_grounding_rate: 0.95
+  answer_accuracy: 0.90
+  refusal_recall: 0.95
+  decision_match_rate: 0.90
