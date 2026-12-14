@@ -23,10 +23,7 @@ class TestNorthwindIntegrationFlow(unittest.TestCase):
         claims = load_synthetic_claims(tenant_id="northwind-mutual")
         self.assertEqual(len(claims), 6)
 
-        results = [
-            pipeline.process(doc, reference_date=date(2026, 12, 14))
-            for doc in claims
-        ]
+        results = [pipeline.process(doc, reference_date=date(2026, 12, 14)) for doc in claims]
         decisions = {r.document_id: r.decision for r in results}
         self.assertEqual(decisions["CLM-1001"], RoutingDecision.AUTO_ACCEPT)
         self.assertEqual(decisions["CLM-1002"], RoutingDecision.HUMAN_REVIEW)
@@ -35,9 +32,7 @@ class TestNorthwindIntegrationFlow(unittest.TestCase):
         self.assertEqual(decisions["CLM-1005"], RoutingDecision.REJECT)
         self.assertEqual(decisions["CLM-1006"], RoutingDecision.AUTO_ACCEPT)
 
-        pending = pipeline.approval_queue.list_items(
-            tenant_id="northwind-mutual", status="pending"
-        )
+        pending = pipeline.approval_queue.list_items(tenant_id="northwind-mutual", status="pending")
         self.assertEqual(len(pending), 3)
 
         target = next(item for item in pending if item.document_id == "CLM-1002")

@@ -41,9 +41,7 @@ class TestTenantIsolationAndPrivacy(unittest.TestCase):
             [],
         )
         with self.assertRaises(PermissionError):
-            pipeline.approval_queue.get_item(
-                review_id=review_id, tenant_id="saint-clare-health"
-            )
+            pipeline.approval_queue.get_item(review_id=review_id, tenant_id="saint-clare-health")
         with self.assertRaises(PermissionError):
             pipeline.approval_queue.resolve(
                 review_id=review_id,

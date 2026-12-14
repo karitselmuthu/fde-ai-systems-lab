@@ -29,9 +29,7 @@ class TestPortalPipelineQueueIntegration(unittest.TestCase):
         docs = load_synthetic_claims(tenant_id="northwind-mutual")
         self.assertEqual(len(docs), 6)
 
-        results = [
-            pipeline.process(doc, reference_date=date(2026, 12, 14)) for doc in docs
-        ]
+        results = [pipeline.process(doc, reference_date=date(2026, 12, 14)) for doc in docs]
         decisions = {r.document_id: r.decision for r in results}
 
         self.assertEqual(decisions["CLM-1001"], RoutingDecision.AUTO_ACCEPT)
@@ -41,9 +39,7 @@ class TestPortalPipelineQueueIntegration(unittest.TestCase):
         self.assertEqual(decisions["CLM-1005"], RoutingDecision.REJECT)
         self.assertEqual(decisions["CLM-1006"], RoutingDecision.AUTO_ACCEPT)
 
-        pending = pipeline.approval_queue.list_items(
-            tenant_id="northwind-mutual", status="pending"
-        )
+        pending = pipeline.approval_queue.list_items(tenant_id="northwind-mutual", status="pending")
         self.assertEqual(len(pending), 3)
 
         resolved = pipeline.approval_queue.resolve(

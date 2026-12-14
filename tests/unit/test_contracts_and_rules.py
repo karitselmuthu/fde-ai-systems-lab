@@ -45,9 +45,7 @@ def _valid_extraction() -> ClaimExtraction:
         loss_type=ExtractedField(
             value="auto_collision", confidence=0.95, evidence_span="auto_collision"
         ),
-        claimed_amount=ExtractedField(
-            value=2450.0, confidence=0.96, evidence_span="$2,450.00"
-        ),
+        claimed_amount=ExtractedField(value=2450.0, confidence=0.96, evidence_span="$2,450.00"),
         vehicle_or_property_id=ExtractedField(
             value="VIN-123", confidence=0.92, evidence_span="VIN-123"
         ),

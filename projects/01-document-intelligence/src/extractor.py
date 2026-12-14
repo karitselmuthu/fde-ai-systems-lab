@@ -102,31 +102,17 @@ class MockClaimExtractor(BaseClaimExtractor):
         bodily_injury = bool(_INJURY_RE.search(text))
 
         return ClaimExtraction(
-            policy_number=_extract_line_field(
-                text, _LINE_FIELD_PATTERNS["policy_number"], 0.97
-            ),
-            claimant_name=_extract_line_field(
-                text, _LINE_FIELD_PATTERNS["claimant_name"], 0.96
-            ),
-            incident_date=_extract_line_field(
-                text, _LINE_FIELD_PATTERNS["incident_date"], 0.96
-            ),
-            loss_type=_extract_line_field(
-                text, _LINE_FIELD_PATTERNS["loss_type"], 0.95
-            ),
+            policy_number=_extract_line_field(text, _LINE_FIELD_PATTERNS["policy_number"], 0.97),
+            claimant_name=_extract_line_field(text, _LINE_FIELD_PATTERNS["claimant_name"], 0.96),
+            incident_date=_extract_line_field(text, _LINE_FIELD_PATTERNS["incident_date"], 0.96),
+            loss_type=_extract_line_field(text, _LINE_FIELD_PATTERNS["loss_type"], 0.95),
             claimed_amount=claimed_amount,
             vehicle_or_property_id=_extract_line_field(
                 text, _LINE_FIELD_PATTERNS["vehicle_or_property_id"], 0.92
             ),
-            location=_extract_line_field(
-                text, _LINE_FIELD_PATTERNS["location"], 0.91
-            ),
-            repair_vendor=_extract_line_field(
-                text, _LINE_FIELD_PATTERNS["repair_vendor"], 0.90
-            ),
-            summary=_extract_line_field(
-                text, _LINE_FIELD_PATTERNS["summary"], 0.89
-            ),
+            location=_extract_line_field(text, _LINE_FIELD_PATTERNS["location"], 0.91),
+            repair_vendor=_extract_line_field(text, _LINE_FIELD_PATTERNS["repair_vendor"], 0.90),
+            summary=_extract_line_field(text, _LINE_FIELD_PATTERNS["summary"], 0.89),
             bodily_injury_flag=bodily_injury,
             detected_monetary_amounts=all_amounts,
         )

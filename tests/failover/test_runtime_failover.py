@@ -77,9 +77,7 @@ class TestRuntimeFailover(unittest.TestCase):
             raw_text="Policy Number: NM-AU-482910\nClaimant Name: Jordan Alvarez",
         )
 
-        bad_response = _FakeHTTPResponse(
-            {"choices": [{"message": {"content": "NOT_VALID_JSON"}}]}
-        )
+        bad_response = _FakeHTTPResponse({"choices": [{"message": {"content": "NOT_VALID_JSON"}}]})
         with patch("urllib.request.urlopen", return_value=bad_response):
             result = pipeline.process(doc)
 

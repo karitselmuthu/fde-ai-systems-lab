@@ -75,16 +75,19 @@ class TestFailoverAndDegradedModes(unittest.TestCase):
             RuntimeConfig(provider="openai_compatible", base_url="http://localhost:11434/v1")
         )
         doc = ClaimDocumentInput(document_id="FAIL-NET", raw_text="Sample claim text")
-        with patch(
-            "urllib.request.urlopen",
-            side_effect=urllib.error.URLError("connection refused"),
-        ), self.assertRaises(ExtractionError):
+        with (
+            patch(
+                "urllib.request.urlopen",
+                side_effect=urllib.error.URLError("connection refused"),
+            ),
+            self.assertRaises(ExtractionError),
+        ):
             extractor.extract(doc)
 
     def test_openai_compatible_malformed_json_triggers_fail_safe_review(self) -> None:
-        bad_payload = json.dumps(
-            {"choices": [{"message": {"content": "{not-valid-json"}}]}
-        ).encode("utf-8")
+        bad_payload = json.dumps({"choices": [{"message": {"content": "{not-valid-json"}}]}).encode(
+            "utf-8"
+        )
         extractor = OpenAICompatibleClaimExtractor(
             RuntimeConfig(provider="openai_compatible", base_url="http://localhost:11434/v1")
         )

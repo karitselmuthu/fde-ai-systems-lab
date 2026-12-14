@@ -16,9 +16,7 @@ from shared.contracts.claims import ClaimDocumentInput, RoutingDecision  # noqa:
 from src.pipeline import DocumentIntelligencePipeline  # noqa: E402
 from src.router import TIER1_FIELDS  # noqa: E402
 
-DEFAULT_GOLDEN_PATH = (
-    REPO_ROOT / "shared" / "data" / "golden-sets" / "northwind-claims-golden.json"
-)
+DEFAULT_GOLDEN_PATH = REPO_ROOT / "shared" / "data" / "golden-sets" / "northwind-claims-golden.json"
 
 
 def _values_match(predicted: Any, expected: Any) -> bool:

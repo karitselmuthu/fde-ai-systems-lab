@@ -62,12 +62,8 @@ class TestNorthwindDocumentIntelligence(unittest.TestCase):
 
         self.assertEqual(result.decision, RoutingDecision.HUMAN_REVIEW)
         self.assertIsNotNone(result.review_item_id)
-        self.assertTrue(
-            any("LOW_TIER1_CONFIDENCE" in reason for reason in result.review_reasons)
-        )
-        self.assertTrue(
-            any("CONFLICTING_AMOUNTS" in reason for reason in result.review_reasons)
-        )
+        self.assertTrue(any("LOW_TIER1_CONFIDENCE" in reason for reason in result.review_reasons))
+        self.assertTrue(any("CONFLICTING_AMOUNTS" in reason for reason in result.review_reasons))
 
     def test_high_value_claim_routes_to_human_review(self) -> None:
         pipeline = DocumentIntelligencePipeline()
@@ -100,9 +96,7 @@ class TestNorthwindDocumentIntelligence(unittest.TestCase):
             document_id="CLM-FAIL-1",
             tenant_id="northwind-mutual",
             raw_text=(
-                "Policy Number: NM-AU-123456\n"
-                "Claimant Name: Test User\n"
-                "Claimed Amount: $500.00"
+                "Policy Number: NM-AU-123456\nClaimant Name: Test User\nClaimed Amount: $500.00"
             ),
         )
         result = pipeline.process(doc)

@@ -35,9 +35,7 @@ def main() -> None:
             f"reasons={result.review_reasons}"
         )
 
-    pending = pipeline.approval_queue.list_items(
-        tenant_id="northwind-mutual", status="pending"
-    )
+    pending = pipeline.approval_queue.list_items(tenant_id="northwind-mutual", status="pending")
     print(f"\nHuman Review Queue: {len(pending)} pending item(s)")
     if pending:
         first = pending[0]

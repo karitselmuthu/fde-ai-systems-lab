@@ -81,9 +81,7 @@ class ReviewQueueItem(BaseModel):
     reviewer: str | None = None
     corrected_fields: dict[str, Any] = Field(default_factory=dict)
     resolution_notes: str | None = None
-    created_at: str = Field(
-        default_factory=lambda: datetime.now(UTC).isoformat()
-    )
+    created_at: str = Field(default_factory=lambda: datetime.now(UTC).isoformat())
     resolved_at: str | None = None
 
 
@@ -101,7 +99,5 @@ class AuditEventRecord(BaseModel):
     tenant_id: str
     component: str
     event_type: str
-    timestamp: str = Field(
-        default_factory=lambda: datetime.now(UTC).isoformat()
-    )
+    timestamp: str = Field(default_factory=lambda: datetime.now(UTC).isoformat())
     payload: dict[str, Any] = Field(default_factory=dict)

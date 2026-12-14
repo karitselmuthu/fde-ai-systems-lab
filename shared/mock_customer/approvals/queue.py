@@ -42,9 +42,7 @@ class HumanApprovalQueue:
         self._items[review_id] = item
         return item
 
-    def list_items(
-        self, *, tenant_id: str, status: str | None = None
-    ) -> list[ReviewQueueItem]:
+    def list_items(self, *, tenant_id: str, status: str | None = None) -> list[ReviewQueueItem]:
         items = [item for item in self._items.values() if item.tenant_id == tenant_id]
         if status is not None:
             items = [item for item in items if item.status == status]
@@ -55,14 +53,10 @@ class HumanApprovalQueue:
         if item is None:
             raise KeyError(f"Review item '{review_id}' not found")
         if item.tenant_id != tenant_id:
-            raise PermissionError(
-                f"Tenant '{tenant_id}' cannot access review item '{review_id}'"
-            )
+            raise PermissionError(f"Tenant '{tenant_id}' cannot access review item '{review_id}'")
         return item
 
-    def resolve(
-        self, *, review_id: str, request: ReviewResolutionRequest
-    ) -> ReviewQueueItem:
+    def resolve(self, *, review_id: str, request: ReviewResolutionRequest) -> ReviewQueueItem:
         item = self.get_item(review_id=review_id, tenant_id=request.tenant_id)
         if request.status not in {"approved", "corrected", "rejected"}:
             raise ValueError(f"Unsupported resolution status: {request.status}")

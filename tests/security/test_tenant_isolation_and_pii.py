@@ -41,12 +41,8 @@ class TestTenantIsolationAndPII(unittest.TestCase):
         self.assertIsNotNone(result.review_item_id)
         assert result.review_item_id is not None
 
-        self.assertEqual(
-            pipeline.approval_queue.list_items(tenant_id="other-tenant"), []
-        )
-        self.assertEqual(
-            pipeline.audit_log.list_events(tenant_id="other-tenant"), []
-        )
+        self.assertEqual(pipeline.approval_queue.list_items(tenant_id="other-tenant"), [])
+        self.assertEqual(pipeline.audit_log.list_events(tenant_id="other-tenant"), [])
 
         with self.assertRaises(PermissionError):
             pipeline.approval_queue.get_item(

@@ -70,13 +70,9 @@ def create_app(pipeline: DocumentIntelligencePipeline | None = None) -> Any:
         return active_pipeline.approval_queue.list_items(tenant_id=tenant_id, status=status)
 
     @app.post("/v1/reviews/{review_id}/resolve", response_model=ReviewQueueItem)
-    def resolve_review(
-        review_id: str, request: ReviewResolutionRequest
-    ) -> ReviewQueueItem:
+    def resolve_review(review_id: str, request: ReviewResolutionRequest) -> ReviewQueueItem:
         try:
-            return active_pipeline.approval_queue.resolve(
-                review_id=review_id, request=request
-            )
+            return active_pipeline.approval_queue.resolve(review_id=review_id, request=request)
         except KeyError as exc:
             raise HTTPException(status_code=404, detail=str(exc)) from exc
         except PermissionError as exc:
