@@ -1,5 +1,14 @@
 # FDE AI Systems Lab
 
+<p align="left">
+  <a href="#quick-start"><img src="https://img.shields.io/badge/Install_with-uv-DE5FE9?style=for-the-badge&logo=astral&logoColor=white" alt="Install with uv" /></a>
+  <a href="docs/local-setup.md"><img src="https://img.shields.io/badge/Run_with-Docker_Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Run with Docker Compose" /></a>
+  <a href="projects/01-document-intelligence/README.md"><img src="https://img.shields.io/badge/Project_01-Northwind_Mutual-1F6F54?style=for-the-badge" alt="Project 01 Northwind Mutual" /></a>
+  <a href="projects/02-knowledge-copilot/README.md"><img src="https://img.shields.io/badge/Project_02-Saint_Clare_Health-2E5AA8?style=for-the-badge" alt="Project 02 Saint Clare Health" /></a>
+  <a href="docs/security-and-devsecops.md"><img src="https://img.shields.io/badge/Security-SAST_·_SCA_·_CWPP-BF4520?style=for-the-badge" alt="DevSecOps Security Gates" /></a>
+  <a href="deploy/cloud-optional/gcp/README.md"><img src="https://img.shields.io/badge/GCP_Cloud_Run-Opt--In-4285F4?style=for-the-badge&logo=googlecloud&logoColor=white" alt="Opt-In GCP Cloud Run" /></a>
+</p>
+
 A local-first engineering lab and Forward Deployed Engineer (FDE) reference platform simulating end-to-end enterprise AI engagements: from discovery and scoping through document intelligence, grounded knowledge copilots, human-in-the-loop workflow agents, and production operations handover.
 
 ## System Architecture
