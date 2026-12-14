@@ -1,13 +1,13 @@
 from __future__ import annotations
 
-from datetime import datetime, timezone
-from enum import Enum
+from datetime import UTC, datetime
+from enum import StrEnum
 from typing import Any
 
 from pydantic import BaseModel, Field
 
 
-class RoutingDecision(str, Enum):
+class RoutingDecision(StrEnum):
     AUTO_ACCEPT = "auto_accept"
     HUMAN_REVIEW = "human_review"
     REJECT = "reject"
@@ -82,7 +82,7 @@ class ReviewQueueItem(BaseModel):
     corrected_fields: dict[str, Any] = Field(default_factory=dict)
     resolution_notes: str | None = None
     created_at: str = Field(
-        default_factory=lambda: datetime.now(timezone.utc).isoformat()
+        default_factory=lambda: datetime.now(UTC).isoformat()
     )
     resolved_at: str | None = None
 
@@ -102,6 +102,6 @@ class AuditEventRecord(BaseModel):
     component: str
     event_type: str
     timestamp: str = Field(
-        default_factory=lambda: datetime.now(timezone.utc).isoformat()
+        default_factory=lambda: datetime.now(UTC).isoformat()
     )
     payload: dict[str, Any] = Field(default_factory=dict)

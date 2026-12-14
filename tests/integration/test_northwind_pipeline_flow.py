@@ -82,7 +82,8 @@ class TestNorthwindIntegrationFlow(unittest.TestCase):
                 "tenant_id": "northwind-mutual",
                 "raw_text": (
                     "Policy Number: NM-AU-555111\nClaimant Name: Taylor Reed\n"
-                    "Incident Date: 2026-12-01\nLoss Type: auto_collision\nClaimed Amount: $1,950.00"
+                    "Incident Date: 2026-12-01\nLoss Type: auto_collision\n"
+                    "Claimed Amount: $1,950.00"
                 ),
             },
         )

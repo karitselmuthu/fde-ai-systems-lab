@@ -55,6 +55,19 @@ line-length = 100
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM"]
 
+[tool.ruff.lint.isort]
+known-first-party = [
+    "shared",
+    "src",
+    "eval",
+    "tests",
+    "unit",
+    "integration",
+    "security",
+    "failover",
+    "acceptance",
+]
+
 [tool.mypy]
 python_version = "3.11"
 strict = false

@@ -60,7 +60,10 @@ def validate_extraction(
                 field="policy_number",
                 severity="error",
                 code="INVALID_POLICY_FORMAT",
-                message=f"Policy '{policy_val}' does not match Northwind Mutual format NM-XX-000000.",
+                message=(
+                    f"Policy '{policy_val}' does not match Northwind Mutual format "
+                    "NM-XX-000000."
+                ),
             )
         )
 

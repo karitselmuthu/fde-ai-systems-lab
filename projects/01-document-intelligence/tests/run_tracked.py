@@ -6,7 +6,7 @@ import platform
 import subprocess
 import sys
 import unittest
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from io import StringIO
 from pathlib import Path
 from typing import Any
@@ -16,7 +16,12 @@ REPO_ROOT = PROJECT_ROOT.parents[1]
 CATALOGUE_PATH = Path(__file__).resolve().with_name("catalogue.json")
 RUNS_DIR = PROJECT_ROOT / "evidence" / "test-runs"
 
-for path in (str(REPO_ROOT), str(PROJECT_ROOT), str(REPO_ROOT / "tests"), str(Path(__file__).resolve().parent)):
+for path in (
+    str(REPO_ROOT),
+    str(PROJECT_ROOT),
+    str(REPO_ROOT / "tests"),
+    str(Path(__file__).resolve().parent),
+):
     if path not in sys.path:
         sys.path.insert(0, path)
 
@@ -41,7 +46,11 @@ def _execute_single_unittest(target: str) -> tuple[str, str, str | None]:
     try:
         suite = loader.loadTestsFromName(target)
     except Exception as exc:
-        return "blocked", f"Could not load target '{target}': {exc}", f"LOAD_ERROR:{type(exc).__name__}"
+        return (
+            "blocked",
+            f"Could not load target '{target}': {exc}",
+            f"LOAD_ERROR:{type(exc).__name__}",
+        )
 
     runner = unittest.TextTestRunner(stream=stream, verbosity=1)
     result = runner.run(suite)
@@ -72,7 +81,7 @@ def execute_tracked_run(
     out_dir.mkdir(parents=True, exist_ok=True)
 
     catalogue: list[dict[str, Any]] = json.loads(cat_path.read_text(encoding="utf-8"))
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     code_version = _git_short_sha()
     run_id = f"run-{now.strftime('%Y%m%dT%H%M%SZ')}-{code_version}"
 
@@ -127,14 +136,21 @@ def execute_tracked_run(
     run_json_path.write_text(json.dumps(run_payload, indent=2) + "\n", encoding="utf-8")
 
     # Write a concise human-readable latest-run summary alongside the immutable run JSON.
+    env_info = run_details["environment"]
     lines = [
         f"# Test Run Summary: `{run_id}`",
         "",
         f"- **Date:** {run_details['date']}",
         f"- **Code Version:** `{code_version}`",
-        f"- **Environment:** `LLM_PROVIDER={run_details['environment']['llm_provider']}`, Python `{run_details['environment']['python_version']}`",
+        (
+            f"- **Environment:** `LLM_PROVIDER={env_info['llm_provider']}`, "
+            f"Python `{env_info['python_version']}`"
+        ),
         f"- **Runner:** `{runner_name}`",
-        f"- **Summary:** {counts['pass']} pass · {counts['fail']} fail · {counts['blocked']} blocked · {counts['not_run']} not_run",
+        (
+            f"- **Summary:** {counts['pass']} pass · {counts['fail']} fail · "
+            f"{counts['blocked']} blocked · {counts['not_run']} not_run"
+        ),
         "",
         "| Test ID | Type | Lifecycle | Status | Actual Result | Defect |",
         "|---|---|---|---|---|---|",

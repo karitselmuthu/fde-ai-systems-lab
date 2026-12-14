@@ -85,7 +85,9 @@ def create_app(pipeline: DocumentIntelligencePipeline | None = None) -> Any:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
 
     @app.get("/v1/audit-events")
-    def list_audit_events(tenant_id: str = Query(default="northwind-mutual")) -> list[dict[str, Any]]:
+    def list_audit_events(
+        tenant_id: str = Query(default="northwind-mutual"),
+    ) -> list[dict[str, Any]]:
         return [
             event.model_dump()
             for event in active_pipeline.audit_log.list_events(tenant_id=tenant_id)

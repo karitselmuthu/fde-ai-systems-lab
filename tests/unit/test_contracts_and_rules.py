@@ -10,6 +10,7 @@ from tests._helpers import ensure_project_01_on_path, suite_marker
 ensure_project_01_on_path()
 
 from pydantic import ValidationError  # noqa: E402
+
 from shared.contracts.claims import (  # noqa: E402
     ClaimDocumentInput,
     ClaimExtraction,
@@ -32,15 +33,35 @@ if _mark is not None:
 
 def _valid_extraction() -> ClaimExtraction:
     return ClaimExtraction(
-        policy_number=ExtractedField(value="NM-AU-123456", confidence=0.97, evidence_span="NM-AU-123456"),
-        claimant_name=ExtractedField(value="Jordan Alvarez", confidence=0.96, evidence_span="Jordan Alvarez"),
-        incident_date=ExtractedField(value="2026-11-28", confidence=0.96, evidence_span="2026-11-28"),
-        loss_type=ExtractedField(value="auto_collision", confidence=0.95, evidence_span="auto_collision"),
-        claimed_amount=ExtractedField(value=2450.0, confidence=0.96, evidence_span="$2,450.00"),
-        vehicle_or_property_id=ExtractedField(value="VIN-123", confidence=0.92, evidence_span="VIN-123"),
-        location=ExtractedField(value="Columbus, OH", confidence=0.91, evidence_span="Columbus, OH"),
-        repair_vendor=ExtractedField(value="Buckeye Auto", confidence=0.90, evidence_span="Buckeye Auto"),
-        summary=ExtractedField(value="Minor fender damage", confidence=0.89, evidence_span="Minor fender damage"),
+        policy_number=ExtractedField(
+            value="NM-AU-123456", confidence=0.97, evidence_span="NM-AU-123456"
+        ),
+        claimant_name=ExtractedField(
+            value="Jordan Alvarez", confidence=0.96, evidence_span="Jordan Alvarez"
+        ),
+        incident_date=ExtractedField(
+            value="2026-11-28", confidence=0.96, evidence_span="2026-11-28"
+        ),
+        loss_type=ExtractedField(
+            value="auto_collision", confidence=0.95, evidence_span="auto_collision"
+        ),
+        claimed_amount=ExtractedField(
+            value=2450.0, confidence=0.96, evidence_span="$2,450.00"
+        ),
+        vehicle_or_property_id=ExtractedField(
+            value="VIN-123", confidence=0.92, evidence_span="VIN-123"
+        ),
+        location=ExtractedField(
+            value="Columbus, OH", confidence=0.91, evidence_span="Columbus, OH"
+        ),
+        repair_vendor=ExtractedField(
+            value="Buckeye Auto", confidence=0.90, evidence_span="Buckeye Auto"
+        ),
+        summary=ExtractedField(
+            value="Minor fender damage",
+            confidence=0.89,
+            evidence_span="Minor fender damage",
+        ),
     )
 
 
@@ -71,7 +92,11 @@ class TestNorthwindValidatorAndRouter(unittest.TestCase):
         self.doc = ClaimDocumentInput(
             document_id="UNIT-1",
             tenant_id="northwind-mutual",
-            raw_text="Policy Number: NM-AU-123456\nClaimant Name: Jordan Alvarez\nIncident Date: 2026-11-28",
+            raw_text=(
+                "Policy Number: NM-AU-123456\n"
+                "Claimant Name: Jordan Alvarez\n"
+                "Incident Date: 2026-11-28"
+            ),
         )
         self.routing_cfg = RoutingConfig()
 

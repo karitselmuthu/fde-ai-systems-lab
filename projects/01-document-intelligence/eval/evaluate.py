@@ -14,7 +14,7 @@ for path in (str(REPO_ROOT), str(PROJECT_ROOT)):
 
 from shared.contracts.claims import ClaimDocumentInput, RoutingDecision  # noqa: E402
 from src.pipeline import DocumentIntelligencePipeline  # noqa: E402
-from src.router import TIER1_FIELDS, TIER2_FIELDS  # noqa: E402
+from src.router import TIER1_FIELDS  # noqa: E402
 
 DEFAULT_GOLDEN_PATH = (
     REPO_ROOT / "shared" / "data" / "golden-sets" / "northwind-claims-golden.json"

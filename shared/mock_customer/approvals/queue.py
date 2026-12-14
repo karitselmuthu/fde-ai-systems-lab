@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from shared.contracts.claims import (
     ClaimExtraction,
@@ -70,7 +70,7 @@ class HumanApprovalQueue:
         item.reviewer = request.reviewer
         item.corrected_fields = dict(request.corrected_fields)
         item.resolution_notes = request.notes
-        item.resolved_at = datetime.now(timezone.utc).isoformat()
+        item.resolved_at = datetime.now(UTC).isoformat()
         return item
 
     def clear(self) -> None:

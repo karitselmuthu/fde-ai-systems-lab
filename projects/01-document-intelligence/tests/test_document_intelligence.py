@@ -99,7 +99,11 @@ class TestNorthwindDocumentIntelligence(unittest.TestCase):
         doc = ClaimDocumentInput(
             document_id="CLM-FAIL-1",
             tenant_id="northwind-mutual",
-            raw_text="Policy Number: NM-AU-123456\nClaimant Name: Test User\nClaimed Amount: $500.00",
+            raw_text=(
+                "Policy Number: NM-AU-123456\n"
+                "Claimant Name: Test User\n"
+                "Claimed Amount: $500.00"
+            ),
         )
         result = pipeline.process(doc)
 
