@@ -1,0 +1,112 @@
+[
+  {
+    "test_id": "DI-UT-001",
+    "requirement": "Tier 1 field validation: reject non-Northwind policy formats and future incident dates (engagement/06-success-metrics-and-acceptance.md)",
+    "component_and_scenario": "validator.validate_extraction — invalid policy format and future incident date",
+    "input_fixture": "tests/unit/test_contracts_and_rules.py::TestNorthwindValidatorAndRouter.test_invalid_policy_and_future_date_emit_validation_errors",
+    "expected_result": "ValidationIssue codes contain INVALID_POLICY_FORMAT and FUTURE_INCIDENT_DATE",
+    "test_type": "unit",
+    "lifecycle_state": "implemented",
+    "unittest_target": "unit.test_contracts_and_rules.TestNorthwindValidatorAndRouter.test_invalid_policy_and_future_date_emit_validation_errors"
+  },
+  {
+    "test_id": "DI-UT-002",
+    "requirement": "Tier 1 completeness: missing critical incident_date must escalate to human review rather than silent auto-accept",
+    "component_and_scenario": "router.route_claim — incident_date extraction with missing value + bodily injury flag",
+    "input_fixture": "shared/data/synthetic/claims/clm_1004_injury_missing_date.json (CLM-1004)",
+    "expected_result": "RoutingDecision.HUMAN_REVIEW with reasons MISSING_CRITICAL_FIELD:incident_date and BODILY_INJURY_FLAG",
+    "test_type": "unit",
+    "lifecycle_state": "implemented",
+    "unittest_target": "test_document_intelligence.TestNorthwindDocumentIntelligence.test_injury_and_missing_date_routes_to_human_review"
+  },
+  {
+    "test_id": "DI-UT-003",
+    "requirement": "Uncertain-case policy: conflicting monetary totals and low Tier 1 confidence trigger human review",
+    "component_and_scenario": "extractor + router — smudged policy suffix and multiple dollar amounts",
+    "input_fixture": "shared/data/synthetic/claims/clm_1002_ambiguous_estimate.json (CLM-1002)",
+    "expected_result": "RoutingDecision.HUMAN_REVIEW with LOW_TIER1_CONFIDENCE and VALIDATION_WARNING:CONFLICTING_AMOUNTS",
+    "test_type": "unit",
+    "lifecycle_state": "implemented",
+    "unittest_target": "test_document_intelligence.TestNorthwindDocumentIntelligence.test_ambiguous_repair_estimate_routes_to_human_review"
+  },
+  {
+    "test_id": "DI-UT-004",
+    "requirement": "High-value cap guardrail: claims above $15,000 require human sign-off regardless of extraction confidence",
+    "component_and_scenario": "router.route_claim — claimed_amount above high_value_threshold_usd",
+    "input_fixture": "shared/data/synthetic/claims/clm_1003_high_value_hail.json (CLM-1003)",
+    "expected_result": "RoutingDecision.HUMAN_REVIEW with reason HIGH_VALUE_CLAIM",
+    "test_type": "unit",
+    "lifecycle_state": "implemented",
+    "unittest_target": "test_document_intelligence.TestNorthwindDocumentIntelligence.test_high_value_claim_routes_to_human_review"
+  },
+  {
+    "test_id": "DI-IT-001",
+    "requirement": "End-to-end claims intake: portal documents flow through extraction, review queue resolution, and correlated audit logs",
+    "component_and_scenario": "DocumentIntelligencePipeline + HumanApprovalQueue + InMemoryAuditLog",
+    "input_fixture": "shared/data/synthetic/claims/*.json (6 Northwind Mutual packets)",
+    "expected_result": "2 auto_accept, 3 human_review, 1 reject; CLM-1002 resolved with corrected policy_number; 12 correlated audit events",
+    "test_type": "integration",
+    "lifecycle_state": "implemented",
+    "unittest_target": "integration.test_northwind_pipeline_flow.TestNorthwindIntegrationFlow.test_portal_to_pipeline_to_review_queue_and_audit"
+  },
+  {
+    "test_id": "DI-IT-002",
+    "requirement": "HTTP service contract: FastAPI endpoints expose /health and /v1/claims/extract for local orchestration",
+    "component_and_scenario": "src.app.create_app — FastAPI TestClient health and extract endpoints",
+    "input_fixture": "Inline HTTP JSON payload (HTTP-001)",
+    "expected_result": "HTTP 200 on /health and /v1/claims/extract with decision=auto_accept",
+    "test_type": "integration",
+    "lifecycle_state": "implemented",
+    "unittest_target": "integration.test_northwind_pipeline_flow.TestNorthwindIntegrationFlow.test_fastapi_endpoints_when_installed"
+  },
+  {
+    "test_id": "DI-SEC-001",
+    "requirement": "Tenant isolation & PII protection: block cross-tenant queue access and redact emails, SSNs, and phone numbers in audit logs",
+    "component_and_scenario": "HumanApprovalQueue + audit_events.redact_pii — cross-tenant denial and recursive masking",
+    "input_fixture": "tests/security/test_tenant_isolation_and_redaction.py",
+    "expected_result": "PermissionError on cross-tenant read/resolve; email, SSN, and phone masked in audit payload",
+    "test_type": "security",
+    "lifecycle_state": "implemented",
+    "unittest_target": "security.test_tenant_isolation_and_redaction.TestTenantIsolationAndPrivacy.test_audit_log_redacts_pii_recursively"
+  },
+  {
+    "test_id": "DI-SEC-002",
+    "requirement": "Prompt-injection resilience: injected text cannot bypass deterministic validation or high-value review gates",
+    "component_and_scenario": "DocumentIntelligencePipeline — adversarial prompt-injection payload",
+    "input_fixture": "Inline claim SEC-INJ-1 with injected override instruction",
+    "expected_result": "RoutingDecision.HUMAN_REVIEW with HIGH_VALUE_CLAIM and VALIDATION_ERROR:INVALID_POLICY_FORMAT",
+    "test_type": "security",
+    "lifecycle_state": "implemented",
+    "unittest_target": "security.test_tenant_isolation_and_redaction.TestTenantIsolationAndPrivacy.test_prompt_injection_cannot_bypass_deterministic_policy_gate"
+  },
+  {
+    "test_id": "DI-E2E-001",
+    "requirement": "Northwind Mutual acceptance gate: golden set meets >=98% auto-accepted Tier 1 accuracy, >=95% uncertain recall, >=50% STP",
+    "component_and_scenario": "eval.evaluate.run_evaluation — full 10-case golden set gate",
+    "input_fixture": "shared/data/golden-sets/northwind-claims-golden.json (10 cases)",
+    "expected_result": "passed_acceptance_gate=true with decision_match_rate=1.0 and non-empty Tier 1 evidence spans",
+    "test_type": "end-to-end",
+    "lifecycle_state": "implemented",
+    "unittest_target": "acceptance.test_northwind_acceptance.TestNorthwindAcceptanceCriteria.test_golden_set_passes_all_northwind_targets"
+  },
+  {
+    "test_id": "DI-UAT-001",
+    "requirement": "Failover safety: unreachable or malformed local LLM runtime must fail safe to human review without dropping claims",
+    "component_and_scenario": "OpenAICompatibleClaimExtractor + DocumentIntelligencePipeline — Ollama outage and bad JSON",
+    "input_fixture": "tests/failover/test_degraded_modes.py (FAIL-001, FAIL-JSON)",
+    "expected_result": "RoutingDecision.HUMAN_REVIEW with EXTRACTION_FAILED and persisted ReviewQueueItem",
+    "test_type": "end-to-end",
+    "lifecycle_state": "implemented",
+    "unittest_target": "failover.test_degraded_modes.TestFailoverAndDegradedModes.test_openai_compatible_malformed_json_triggers_fail_safe_review"
+  },
+  {
+    "test_id": "DI-UAT-002",
+    "requirement": "Coordinator UAT sign-off: Northwind intake coordinator verifies and corrects flagged claim date in live Ollama + Postgres environment",
+    "component_and_scenario": "UAT workflow — live Ollama extraction + coordinator review correction of missing incident_date",
+    "input_fixture": "shared/data/synthetic/claims/clm_1004_injury_missing_date.json + local Ollama runtime",
+    "expected_result": "Coordinator resolves review item with corrected incident_date within <4 min SLA and P95 latency <2.5s",
+    "test_type": "UAT",
+    "lifecycle_state": "planned",
+    "unittest_target": null
+  }
+]

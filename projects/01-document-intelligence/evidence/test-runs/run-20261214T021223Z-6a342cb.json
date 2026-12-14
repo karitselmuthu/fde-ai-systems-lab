@@ -1,0 +1,121 @@
+{
+  "run_id": "run-20261214T021223Z-6a342cb",
+  "catalogue_ref": "projects/01-document-intelligence/tests/catalogue.json",
+  "run_details": {
+    "date": "2026-12-14T02:12:23.760219+00:00",
+    "code_version": "6a342cb",
+    "environment": {
+      "llm_provider": "mock",
+      "python_version": "3.15.2",
+      "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O"
+    },
+    "runner": "local-cli"
+  },
+  "summary": {
+    "pass": 9,
+    "fail": 0,
+    "blocked": 1,
+    "not_run": 1
+  },
+  "results": [
+    {
+      "test_id": "DI-UT-001",
+      "test_type": "unit",
+      "lifecycle_state": "implemented",
+      "status": "pass",
+      "actual_result": "Ran 1 test(s); all assertions passed.",
+      "evidence": "evidence/test-runs/run-20261214T021223Z-6a342cb.json#DI-UT-001",
+      "defect": null
+    },
+    {
+      "test_id": "DI-UT-002",
+      "test_type": "unit",
+      "lifecycle_state": "implemented",
+      "status": "pass",
+      "actual_result": "Ran 1 test(s); all assertions passed.",
+      "evidence": "evidence/test-runs/run-20261214T021223Z-6a342cb.json#DI-UT-002",
+      "defect": null
+    },
+    {
+      "test_id": "DI-UT-003",
+      "test_type": "unit",
+      "lifecycle_state": "implemented",
+      "status": "pass",
+      "actual_result": "Ran 1 test(s); all assertions passed.",
+      "evidence": "evidence/test-runs/run-20261214T021223Z-6a342cb.json#DI-UT-003",
+      "defect": null
+    },
+    {
+      "test_id": "DI-UT-004",
+      "test_type": "unit",
+      "lifecycle_state": "implemented",
+      "status": "pass",
+      "actual_result": "Ran 1 test(s); all assertions passed.",
+      "evidence": "evidence/test-runs/run-20261214T021223Z-6a342cb.json#DI-UT-004",
+      "defect": null
+    },
+    {
+      "test_id": "DI-IT-001",
+      "test_type": "integration",
+      "lifecycle_state": "implemented",
+      "status": "pass",
+      "actual_result": "Ran 1 test(s); all assertions passed.",
+      "evidence": "evidence/test-runs/run-20261214T021223Z-6a342cb.json#DI-IT-001",
+      "defect": null
+    },
+    {
+      "test_id": "DI-IT-002",
+      "test_type": "integration",
+      "lifecycle_state": "implemented",
+      "status": "blocked",
+      "actual_result": "Skipped: fastapi not installed in current Python environment",
+      "evidence": "evidence/test-runs/run-20261214T021223Z-6a342cb.json#DI-IT-002",
+      "defect": "ENV_BLOCKED:fastapi not installed in current Python environment"
+    },
+    {
+      "test_id": "DI-SEC-001",
+      "test_type": "security",
+      "lifecycle_state": "implemented",
+      "status": "pass",
+      "actual_result": "Ran 1 test(s); all assertions passed.",
+      "evidence": "evidence/test-runs/run-20261214T021223Z-6a342cb.json#DI-SEC-001",
+      "defect": null
+    },
+    {
+      "test_id": "DI-SEC-002",
+      "test_type": "security",
+      "lifecycle_state": "implemented",
+      "status": "pass",
+      "actual_result": "Ran 1 test(s); all assertions passed.",
+      "evidence": "evidence/test-runs/run-20261214T021223Z-6a342cb.json#DI-SEC-002",
+      "defect": null
+    },
+    {
+      "test_id": "DI-E2E-001",
+      "test_type": "end-to-end",
+      "lifecycle_state": "implemented",
+      "status": "pass",
+      "actual_result": "Ran 1 test(s); all assertions passed.",
+      "evidence": "evidence/test-runs/run-20261214T021223Z-6a342cb.json#DI-E2E-001",
+      "defect": null
+    },
+    {
+      "test_id": "DI-UAT-001",
+      "test_type": "end-to-end",
+      "lifecycle_state": "implemented",
+      "status": "pass",
+      "actual_result": "Ran 1 test(s); all assertions passed.",
+      "evidence": "evidence/test-runs/run-20261214T021223Z-6a342cb.json#DI-UAT-001",
+      "defect": null
+    },
+    {
+      "test_id": "DI-UAT-002",
+      "test_type": "UAT",
+      "lifecycle_state": "planned",
+      "status": "not_run",
+      "actual_result": "Planned test case not yet automated or awaiting UAT environment.",
+      "evidence": "evidence/test-runs/run-20261214T021223Z-6a342cb.json#DI-UAT-002",
+      "defect": null
+    }
+  ]
+}
