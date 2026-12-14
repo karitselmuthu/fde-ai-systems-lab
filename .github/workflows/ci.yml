@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  deterministic-checks:
+    runs-on: ubuntu-latest
+    env:
+      LLM_PROVIDER: mock
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v4
+
+      - name: Install dependencies
+        run: make setup
+
+      - name: Run lint and format checks
+        run: make lint
+
+      - name: Run all deterministic test suites
+        run: make test
+
+      - name: Run Project 01 golden-set evaluation
+        run: uv run python projects/01-document-intelligence/eval/evaluate.py
