@@ -9,6 +9,11 @@ from shared.contracts.knowledge import (
     PolicyDocument,
     UserIdentity,
 )
+from shared.mock_customer.identity.iap import (
+    UnauthenticatedIdentityError,
+    authorize_iap_request,
+    get_auth_mode,
+)
 from src.copilot import KnowledgeCopilotService
 
 _service = KnowledgeCopilotService()
@@ -25,9 +30,33 @@ def list_identities(tenant_id: str = "saint-clare-health") -> list[UserIdentity]
     return _service.identity_directory.list_users(tenant_id=tenant_id)
 
 
+def _resolve_caller_id(
+    *,
+    request: Any,
+    service: KnowledgeCopilotService,
+    tenant_id: str,
+    claimed_user_id: str | None = None,
+) -> UserIdentity | None:
+    try:
+        return authorize_iap_request(
+            headers=request.headers,
+            tenant_id=tenant_id,
+            directory=service.identity_directory,
+            claimed_user_id=claimed_user_id,
+        )
+    except UnauthenticatedIdentityError as exc:
+        from fastapi import HTTPException
+
+        raise HTTPException(status_code=401, detail=str(exc)) from exc
+    except PermissionError as exc:
+        from fastapi import HTTPException
+
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
+
+
 def create_app(service: KnowledgeCopilotService | None = None) -> Any:
     """Build the FastAPI application when fastapi is installed."""
-    from fastapi import FastAPI, HTTPException, Query
+    from fastapi import FastAPI, HTTPException, Query, Request
     from fastapi.responses import HTMLResponse
 
     active_service = service or _service
@@ -47,32 +76,61 @@ def create_app(service: KnowledgeCopilotService | None = None) -> Any:
             "tenant_id": active_service.config.client.tenant_id,
             "provider": active_service.generator.provider_name,
             "model": active_service.generator.model_name,
+            "auth_mode": get_auth_mode(),
+            "persistence_backend": active_service.audit_log.backend_name,
             "min_retrieval_score": active_service.config.retrieval.min_retrieval_score,
             "top_k": active_service.config.retrieval.top_k,
         }
 
     @app.get("/v1/copilot/identities", response_model=list[UserIdentity])
     def get_identities(
+        raw_request: Request,
         tenant_id: str = Query(default="saint-clare-health"),
     ) -> list[UserIdentity]:
+        _resolve_caller_id(request=raw_request, service=active_service, tenant_id=tenant_id)
         return active_service.identity_directory.list_users(tenant_id=tenant_id)
 
     @app.get("/v1/copilot/documents", response_model=list[PolicyDocument])
     def get_permitted_documents(
-        user_id: str = Query(...),
+        raw_request: Request,
+        user_id: str = Query(default=""),
         tenant_id: str = Query(default="saint-clare-health"),
     ) -> list[PolicyDocument]:
+        verified = _resolve_caller_id(
+            request=raw_request,
+            service=active_service,
+            tenant_id=tenant_id,
+            claimed_user_id=user_id or None,
+        )
+        effective_user_id = verified.user_id if verified is not None else user_id
+        if not effective_user_id:
+            raise HTTPException(status_code=422, detail="user_id is required when AUTH_MODE=mock")
         try:
-            return active_service.list_permitted_documents(user_id=user_id, tenant_id=tenant_id)
+            return active_service.list_permitted_documents(
+                user_id=effective_user_id, tenant_id=tenant_id
+            )
         except KeyError as exc:
             raise HTTPException(status_code=404, detail=str(exc)) from exc
         except PermissionError as exc:
             raise HTTPException(status_code=403, detail=str(exc)) from exc
 
     @app.post("/v1/copilot/query", response_model=KnowledgeQueryResponse)
-    def query_copilot(request: KnowledgeQueryRequest) -> KnowledgeQueryResponse:
+    def query_copilot(
+        raw_request: Request, request: KnowledgeQueryRequest
+    ) -> KnowledgeQueryResponse:
+        verified = _resolve_caller_id(
+            request=raw_request,
+            service=active_service,
+            tenant_id=request.tenant_id,
+            claimed_user_id=request.user_id,
+        )
+        effective_req = (
+            request.model_copy(update={"user_id": verified.user_id})
+            if verified is not None
+            else request
+        )
         try:
-            return active_service.answer_query(request)
+            return active_service.answer_query(effective_req)
         except KeyError as exc:
             raise HTTPException(status_code=404, detail=str(exc)) from exc
         except PermissionError as exc:
@@ -80,8 +138,10 @@ def create_app(service: KnowledgeCopilotService | None = None) -> Any:
 
     @app.get("/v1/audit-events")
     def list_audit_events(
+        raw_request: Request,
         tenant_id: str = Query(default="saint-clare-health"),
     ) -> list[dict[str, Any]]:
+        _resolve_caller_id(request=raw_request, service=active_service, tenant_id=tenant_id)
         return [
             event.model_dump()
             for event in active_service.audit_log.list_events(tenant_id=tenant_id)

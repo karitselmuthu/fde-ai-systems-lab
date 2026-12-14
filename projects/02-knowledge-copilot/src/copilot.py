@@ -11,7 +11,7 @@ from shared.contracts.knowledge import (
 )
 from shared.mock_customer.document_portal.loader import load_policy_documents
 from shared.mock_customer.identity.directory import IdentityDirectory
-from shared.telemetry.audit_events import InMemoryAuditLog
+from shared.telemetry.audit_events import InMemoryAuditLog, PostgresAuditLog, build_audit_log
 from shared.telemetry.correlation import new_correlation_id
 from src.config import CopilotConfig, load_copilot_config
 from src.generator import BaseAnswerGenerator, GenerationError, build_generator
@@ -29,7 +29,7 @@ class KnowledgeCopilotService:
         documents: list[PolicyDocument] | None = None,
         identity_directory: IdentityDirectory | None = None,
         generator: BaseAnswerGenerator | None = None,
-        audit_log: InMemoryAuditLog | None = None,
+        audit_log: InMemoryAuditLog | PostgresAuditLog | None = None,
     ) -> None:
         self.config = config or load_copilot_config()
         # Load all policies into retriever so tenant + ACL isolation is proven at query time.
@@ -39,7 +39,7 @@ class KnowledgeCopilotService:
         self.identity_directory = identity_directory or IdentityDirectory()
         self.retriever = HybridPolicyRetriever(self.documents)
         self.generator = generator or build_generator(self.config.runtime)
-        self.audit_log = audit_log or InMemoryAuditLog()
+        self.audit_log = audit_log or build_audit_log()
 
     def list_permitted_documents(
         self, *, user_id: str, tenant_id: str = "saint-clare-health"

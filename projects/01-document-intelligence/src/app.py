@@ -10,6 +10,11 @@ from shared.contracts.claims import (
     ReviewResolutionRequest,
 )
 from shared.mock_customer.document_portal.loader import load_synthetic_claims
+from shared.mock_customer.identity.iap import (
+    UnauthenticatedIdentityError,
+    authorize_iap_request,
+    get_auth_mode,
+)
 from src.pipeline import DocumentIntelligencePipeline
 
 _pipeline = DocumentIntelligencePipeline()
@@ -26,9 +31,22 @@ def list_sample_claims(tenant_id: str = "northwind-mutual") -> list[ClaimDocumen
     return load_synthetic_claims(tenant_id=tenant_id)
 
 
+def _enforce_iap(request: Any, *, tenant_id: str) -> None:
+    try:
+        authorize_iap_request(headers=request.headers, tenant_id=tenant_id)
+    except UnauthenticatedIdentityError as exc:
+        from fastapi import HTTPException
+
+        raise HTTPException(status_code=401, detail=str(exc)) from exc
+    except PermissionError as exc:
+        from fastapi import HTTPException
+
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
+
+
 def create_app(pipeline: DocumentIntelligencePipeline | None = None) -> Any:
     """Build the FastAPI application when fastapi is installed."""
-    from fastapi import FastAPI, HTTPException, Query
+    from fastapi import FastAPI, HTTPException, Query, Request
     from fastapi.responses import HTMLResponse
 
     active_pipeline = pipeline or _pipeline
@@ -48,29 +66,39 @@ def create_app(pipeline: DocumentIntelligencePipeline | None = None) -> Any:
             "tenant_id": active_pipeline.config.client.tenant_id,
             "provider": active_pipeline.extractor.provider_name,
             "model": active_pipeline.extractor.model_name,
+            "auth_mode": get_auth_mode(),
+            "persistence_backend": active_pipeline.audit_log.backend_name,
             "tier1_min_confidence": active_pipeline.config.routing.tier1_min_confidence,
             "high_value_threshold_usd": active_pipeline.config.routing.high_value_threshold_usd,
         }
 
     @app.get("/v1/claims/samples", response_model=list[ClaimDocumentInput])
     def get_sample_claims(
+        raw_request: Request,
         tenant_id: str = Query(default="northwind-mutual"),
     ) -> list[ClaimDocumentInput]:
+        _enforce_iap(raw_request, tenant_id=tenant_id)
         return list_sample_claims(tenant_id=tenant_id)
 
     @app.post("/v1/claims/extract", response_model=ClaimProcessingResult)
-    def extract_claim(document: ClaimDocumentInput) -> ClaimProcessingResult:
+    def extract_claim(raw_request: Request, document: ClaimDocumentInput) -> ClaimProcessingResult:
+        _enforce_iap(raw_request, tenant_id=document.tenant_id)
         return active_pipeline.process(document)
 
     @app.get("/v1/reviews", response_model=list[ReviewQueueItem])
     def list_reviews(
+        raw_request: Request,
         tenant_id: str = Query(default="northwind-mutual"),
         status: str | None = Query(default=None),
     ) -> list[ReviewQueueItem]:
+        _enforce_iap(raw_request, tenant_id=tenant_id)
         return active_pipeline.approval_queue.list_items(tenant_id=tenant_id, status=status)
 
     @app.post("/v1/reviews/{review_id}/resolve", response_model=ReviewQueueItem)
-    def resolve_review(review_id: str, request: ReviewResolutionRequest) -> ReviewQueueItem:
+    def resolve_review(
+        raw_request: Request, review_id: str, request: ReviewResolutionRequest
+    ) -> ReviewQueueItem:
+        _enforce_iap(raw_request, tenant_id=request.tenant_id)
         try:
             return active_pipeline.approval_queue.resolve(review_id=review_id, request=request)
         except KeyError as exc:
@@ -82,8 +110,10 @@ def create_app(pipeline: DocumentIntelligencePipeline | None = None) -> Any:
 
     @app.get("/v1/audit-events")
     def list_audit_events(
+        raw_request: Request,
         tenant_id: str = Query(default="northwind-mutual"),
     ) -> list[dict[str, Any]]:
+        _enforce_iap(raw_request, tenant_id=tenant_id)
         return [
             event.model_dump()
             for event in active_pipeline.audit_log.list_events(tenant_id=tenant_id)

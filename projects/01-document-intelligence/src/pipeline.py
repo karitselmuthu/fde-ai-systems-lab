@@ -10,8 +10,12 @@ from shared.contracts.claims import (
     RoutingDecision,
     ValidationIssue,
 )
-from shared.mock_customer.approvals.queue import HumanApprovalQueue
-from shared.telemetry.audit_events import InMemoryAuditLog
+from shared.mock_customer.approvals.queue import (
+    HumanApprovalQueue,
+    PostgresApprovalQueue,
+    build_approval_queue,
+)
+from shared.telemetry.audit_events import InMemoryAuditLog, PostgresAuditLog, build_audit_log
 from shared.telemetry.correlation import new_correlation_id
 from src.config import PipelineConfig, load_pipeline_config
 from src.extractor import BaseClaimExtractor, ExtractionError, build_extractor
@@ -27,13 +31,13 @@ class DocumentIntelligencePipeline:
         *,
         config: PipelineConfig | None = None,
         extractor: BaseClaimExtractor | None = None,
-        approval_queue: HumanApprovalQueue | None = None,
-        audit_log: InMemoryAuditLog | None = None,
+        approval_queue: HumanApprovalQueue | PostgresApprovalQueue | None = None,
+        audit_log: InMemoryAuditLog | PostgresAuditLog | None = None,
     ) -> None:
         self.config = config or load_pipeline_config()
         self.extractor = extractor or build_extractor(self.config.runtime)
-        self.approval_queue = approval_queue or HumanApprovalQueue()
-        self.audit_log = audit_log or InMemoryAuditLog()
+        self.approval_queue = approval_queue or build_approval_queue()
+        self.audit_log = audit_log or build_audit_log()
 
     def process(
         self,
