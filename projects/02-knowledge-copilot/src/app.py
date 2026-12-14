@@ -3,6 +3,13 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
+try:
+    from fastapi import FastAPI, HTTPException, Query, Request
+    from fastapi.responses import HTMLResponse
+except ImportError:
+    FastAPI = HTTPException = Query = Any  # type: ignore[assignment,misc]
+    Request = HTMLResponse = Any  # type: ignore[assignment,misc]
+
 from shared.contracts.knowledge import (
     KnowledgeQueryRequest,
     KnowledgeQueryResponse,
@@ -45,19 +52,15 @@ def _resolve_caller_id(
             claimed_user_id=claimed_user_id,
         )
     except UnauthenticatedIdentityError as exc:
-        from fastapi import HTTPException
-
         raise HTTPException(status_code=401, detail=str(exc)) from exc
     except PermissionError as exc:
-        from fastapi import HTTPException
-
         raise HTTPException(status_code=403, detail=str(exc)) from exc
 
 
 def create_app(service: KnowledgeCopilotService | None = None) -> Any:
     """Build the FastAPI application when fastapi is installed."""
-    from fastapi import FastAPI, HTTPException, Query, Request
-    from fastapi.responses import HTMLResponse
+    if FastAPI is Any:
+        raise ImportError("fastapi is required to create the HTTP application")
 
     active_service = service or _service
     app = FastAPI(
