@@ -35,7 +35,11 @@ Northwind Mutual receives ~1,400 claims packets per week across email attachment
 
 See `engagement/` for the complete FDE delivery record ([00-client-brief.md](engagement/00-client-brief.md) through [12-retrospective-and-product-feedback.md](engagement/12-retrospective-and-product-feedback.md)) and [evidence/baseline-eval-report.json](evidence/baseline-eval-report.json).
 
-## Running Locally
+## Running & Testing Locally
+
+See [docs/local-setup.md](../../docs/local-setup.md) for the full Two-Tier Local Testing Workflow and [docs/testing-strategy.md](../../docs/testing-strategy.md) for the five-tier test pyramid.
+
+### Tier 1 — Deterministic Mode (`LLM_PROVIDER=mock`)
 
 ```bash
 # Run deterministic demo across Northwind Mutual synthetic claims
@@ -46,4 +50,72 @@ python3 projects/01-document-intelligence/eval/evaluate.py
 
 # Run Project 01 tests
 python3 -m unittest discover -s projects/01-document-intelligence/tests -p "test_*.py" -v
+```
+
+### Tier 2 — FastAPI Service & `curl` Walkthrough
+
+Start the service (either in deterministic `mock` mode or pointed at local Ollama):
+
+```bash
+# Mock mode
+LLM_PROVIDER=mock uv run uvicorn src.app:app --app-dir projects/01-document-intelligence --reload --port 8001
+
+# Or live local Ollama (requires `ollama serve` + `ollama pull llama3.2`)
+LLM_PROVIDER=openai_compatible LLM_BASE_URL=http://localhost:11434/v1 LLM_MODEL=llama3.2 \
+  uv run uvicorn src.app:app --app-dir projects/01-document-intelligence --reload --port 8001
+```
+
+Test the HTTP endpoints end-to-end:
+
+1. **Check service health and active thresholds:**
+
+```bash
+curl -s http://localhost:8001/health | python3 -m json.tool
+```
+
+2. **Submit a clean claim (`auto_accept`):**
+
+```bash
+curl -s -X POST http://localhost:8001/v1/claims/extract \
+  -H "Content-Type: application/json" \
+  -d '{
+    "document_id": "API-1001",
+    "tenant_id": "northwind-mutual",
+    "document_type": "fnol",
+    "raw_text": "Policy Number: NM-AU-482910\nClaimant Name: Jordan Alvarez\nIncident Date: 2026-11-28\nLoss Type: auto_collision\nClaimed Amount: $2,450.00\nLocation: Columbus, OH"
+  }' | python3 -m json.tool
+```
+
+3. **Submit a high-value / uncertain claim (`human_review`):**
+
+```bash
+curl -s -X POST http://localhost:8001/v1/claims/extract \
+  -H "Content-Type: application/json" \
+  -d '{
+    "document_id": "API-1002",
+    "tenant_id": "northwind-mutual",
+    "document_type": "fnol",
+    "raw_text": "Policy Number: NM-HO-339104\nClaimant Name: Marcus Holloway\nIncident Date: 2026-11-30\nLoss Type: property_hail\nClaimed Amount: $24,500.00\nLocation: Des Moines, IA"
+  }' | python3 -m json.tool
+```
+
+4. **List pending human reviews and resolve a review item (`<review_id>` from step 3):**
+
+```bash
+curl -s "http://localhost:8001/v1/reviews?tenant_id=northwind-mutual&status=pending" | python3 -m json.tool
+
+curl -s -X POST "http://localhost:8001/v1/reviews/<review_id>/resolve" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "tenant_id": "northwind-mutual",
+    "reviewer": "elena.cho",
+    "status": "approved",
+    "notes": "Verified roof tear-off estimate."
+  }' | python3 -m json.tool
+```
+
+5. **Inspect PII-redacted audit events:**
+
+```bash
+curl -s "http://localhost:8001/v1/audit-events?tenant_id=northwind-mutual" | python3 -m json.tool
 ```
