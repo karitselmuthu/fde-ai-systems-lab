@@ -68,9 +68,7 @@ class TestSaintClareUnit(unittest.TestCase):
         desk = directory.resolve(user_id="desk.alex", tenant_id="saint-clare-health")
         billing = directory.resolve(user_id="billing.sam", tenant_id="saint-clare-health")
         nurse = directory.resolve(user_id="nurse.maya", tenant_id="saint-clare-health")
-        compliance = directory.resolve(
-            user_id="compliance.elena", tenant_id="saint-clare-health"
-        )
+        compliance = directory.resolve(user_id="compliance.elena", tenant_id="saint-clare-health")
 
         self.assertEqual(
             {d.doc_id for d in retriever.list_permitted_documents(identity=desk, documents=docs)},
