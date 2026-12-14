@@ -45,6 +45,9 @@ spec:
           env:
             - name: PYTHONPATH
               value: /app:/app/projects/02-knowledge-copilot
+            # Set ROOT_PATH=/copilot if routing behind one shared HTTPS Load Balancer.
+            - name: ROOT_PATH
+              value: ""
             - name: AUTH_MODE
               value: iap
             - name: PERSISTENCE_BACKEND
@@ -58,12 +61,12 @@ spec:
             - name: DATABASE_URL
               valueFrom:
                 secretKeyRef:
-                  name: fde-lab-database-url
+                  name: saint-clare-copilot-database-url
                   key: latest
             - name: LLM_API_KEY
               valueFrom:
                 secretKeyRef:
-                  name: fde-lab-llm-api-key
+                  name: saint-clare-copilot-llm-api-key
                   key: latest
           startupProbe:
             httpGet:

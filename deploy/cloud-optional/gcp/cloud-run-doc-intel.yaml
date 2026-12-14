@@ -45,6 +45,9 @@ spec:
           env:
             - name: PYTHONPATH
               value: /app:/app/projects/01-document-intelligence
+            # Set ROOT_PATH=/claims if routing behind one shared HTTPS Load Balancer.
+            - name: ROOT_PATH
+              value: ""
             - name: AUTH_MODE
               value: iap
             - name: PERSISTENCE_BACKEND
@@ -58,12 +61,12 @@ spec:
             - name: DATABASE_URL
               valueFrom:
                 secretKeyRef:
-                  name: fde-lab-database-url
+                  name: northwind-doc-intel-database-url
                   key: latest
             - name: LLM_API_KEY
               valueFrom:
                 secretKeyRef:
-                  name: fde-lab-llm-api-key
+                  name: northwind-doc-intel-llm-api-key
                   key: latest
           startupProbe:
             httpGet:

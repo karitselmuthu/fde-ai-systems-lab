@@ -16,5 +16,6 @@
 3. **Dual-Mode AI Runtime (`LLM_PROVIDER`)**:
    - `mock`: deterministic offline extraction for fast CI (`make test`, `unittest`, `eval/evaluate.py`).
    - `openai_compatible`: local OpenAI-compatible inference (e.g., `Ollama` on `http://localhost:11434/v1`) with bounded timeouts and fail-safe escalation to `human_review` on provider failure.
-4. **Web UI & API Surfaces (`projects/01-document-intelligence/src/app.py`)**:
-   - FastAPI serves the Claims Intake & Review Workbench at `/`, Swagger UI at `/docs`, ReDoc at `/redoc`, and JSON endpoints under `/v1/`.
+4. **Service Isolation & Web UI Surfaces (`projects/*/src/app.py`)**:
+   - Projects `01-document-intelligence` (`:8001`) and `02-knowledge-copilot` (`:8002`) share the same container image (`deploy/local/Dockerfile.service`), LLM runtime (`LLM_BASE_URL`), `shared/` packages, and Postgres + `pgvector` schema ([postgres-init.sql](../deploy/local/postgres-init.sql)), while running as **separate Uvicorn processes** (because each project owns a top-level `src` package), separate IAM identities, and strict `tenant_id` isolation.
+   - Each service mounts its Workbench Web UI at `/` (relative `API_BASE` supporting optional `ROOT_PATH` prefixes such as `/claims` and `/copilot` behind one HTTPS Load Balancer), Swagger UI at `/docs`, ReDoc at `/redoc`, and JSON endpoints under `/v1/`.
