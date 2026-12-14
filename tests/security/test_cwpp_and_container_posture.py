@@ -54,3 +54,20 @@ class TestCWPPAndSchemeHardening(unittest.TestCase):
             self.assertIn("readOnlyRootFilesystem: true", manifest)
             self.assertIn("AUTH_MODE", manifest)
             self.assertIn("PERSISTENCE_BACKEND", manifest)
+            self.assertIn("ROOT_PATH", manifest)
+
+        p1_manifest = (gcp_dir / "cloud-run-doc-intel.yaml").read_text(encoding="utf-8")
+        p2_manifest = (gcp_dir / "cloud-run-knowledge-copilot.yaml").read_text(encoding="utf-8")
+        self.assertIn("fde-doc-intel-sa", p1_manifest)
+        self.assertIn("northwind-doc-intel-database-url", p1_manifest)
+        self.assertIn("fde-knowledge-copilot-sa", p2_manifest)
+        self.assertIn("saint-clare-copilot-database-url", p2_manifest)
+        self.assertNotIn("saint-clare-copilot-database-url", p1_manifest)
+        self.assertNotIn("northwind-doc-intel-database-url", p2_manifest)
+
+        for project_dir in ("01-document-intelligence", "02-knowledge-copilot"):
+            ui_path = REPO_ROOT / "projects" / project_dir / "src" / "static" / "index.html"
+            html = ui_path.read_text(encoding="utf-8")
+            self.assertIn("API_BASE", html)
+            self.assertNotIn('fetch("/v1/', html)
+            self.assertNotIn("fetch(`/v1/", html)

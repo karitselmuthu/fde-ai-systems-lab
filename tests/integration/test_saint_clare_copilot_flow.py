@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import os
 import unittest
+from unittest.mock import patch
 
 from tests._helpers import ensure_project_02_on_path, suite_marker
 
@@ -100,3 +102,7 @@ class TestSaintClareCopilotFlowIntegration(unittest.TestCase):
         audits = client.get("/v1/audit-events?tenant_id=saint-clare-health")
         self.assertEqual(audits.status_code, 200)
         self.assertGreaterEqual(len(audits.json()), 4)
+
+        with patch.dict(os.environ, {"ROOT_PATH": "/copilot"}):
+            prefixed_app = create_app(service=service)
+            self.assertEqual(prefixed_app.root_path, "/copilot")
