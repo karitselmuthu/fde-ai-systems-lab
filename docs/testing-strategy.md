@@ -3,7 +3,7 @@
 This lab uses a **two-tier local testing workflow** ([docs/local-setup.md](local-setup.md)) backed by a five-tier test pyramid:
 
 - **Tier 1 (Fast Deterministic Loop):** Runs offline in `LLM_PROVIDER=mock` mode with zero Docker or GPU dependencies (`make lint`, `make test`, `unittest`, and `eval/evaluate.py`).
-- **Tier 2 (Live Local LLM, Web UI & Containers):** Runs against local `Ollama` (`LLM_PROVIDER=openai_compatible`), the Project 01 Claims Intake & Review Web UI (`http://localhost:8001/`), Swagger UI (`http://localhost:8001/docs`), and `Postgres + pgvector` via `docker compose --profile local-llm up -d` prior to customer demos and UAT.
+- **Tier 2 (Live Local LLM, Web UI & Containers):** Runs against local `Ollama` (`LLM_PROVIDER=openai_compatible`), the Project 01 Web UI (`http://localhost:8001/`), Project 02 Web UI (`http://localhost:8002/`), Swagger UI (`/docs`), and `Postgres + pgvector` via `docker compose --profile local-llm up -d` prior to customer demos and UAT.
 
 ## Test Tiers & Locations
 
@@ -35,6 +35,7 @@ Without external packages installed (pure Python stdlib + Pydantic):
 ```bash
 python3 -m unittest discover -s tests -p "test_*.py" -v
 python3 -m unittest discover -s projects/01-document-intelligence/tests -p "test_*.py" -v
+python3 -m unittest discover -s projects/02-knowledge-copilot/tests -p "test_*.py" -v
 ```
 
 ## Release Gate Rules
