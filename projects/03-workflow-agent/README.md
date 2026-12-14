@@ -18,7 +18,8 @@
 | Human Approval Gate | Pause high-risk or over-limit actions in the approval queue until an operator signs off | `shared/mock_customer/approvals/` |
 | Execution & Audit | Dispatch approved tool calls to operational APIs and record immutable audit events | `shared/mock_customer/operations_api/`, `shared/telemetry/` |
 
-## Project Structure
+## Local Interface & Project Structure
 
+- **Planned Service Interfaces (`:8003`):** Lightweight FastAPI Web UI (`/`) for triggering case workflows, inspecting guardrail checks, and approving/rejecting paused actions in the Human Approval Queue, alongside Swagger UI (`/docs`) — following the same pattern as [01-document-intelligence](../01-document-intelligence/README.md).
 - `engagement/` — FDE discovery, workflow, RACI, privacy review, metrics, and handover templates (`00`–`12`).
 - `src/`, `configs/`, `eval/`, `tests/`, `demo/`, `evidence/` — Ready for Project 03 implementation.

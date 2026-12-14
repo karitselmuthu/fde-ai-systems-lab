@@ -55,8 +55,8 @@ python3 -m unittest discover -s projects/01-document-intelligence/tests -p "test
 ### Tier 2 — Web UI, FastAPI Service & `curl` Walkthrough
 
 Start the service (either in deterministic `mock` mode or pointed at local Ollama), then open:
-- **Web UI Workbench:** `http://localhost:8001/` (pick/edit claims, inspect field confidences + `evidence_span` highlights, approve or correct items in the Human Review Queue, and inspect redacted audit events)
-- **Swagger UI / ReDoc:** `http://localhost:8001/docs` and `http://localhost:8001/redoc`
+- **Web UI Workbench (`http://localhost:8001/`)**: Pick or edit claims (`GET /v1/claims/samples`), click **Process All 6 Samples**, inspect Tier 1/Tier 2 field confidences, click any field row to highlight its verbatim `evidence_span` in the source text, approve/correct items in **Human Review Queue**, and verify PII redaction in **Audit Events**.
+- **Swagger UI / ReDoc**: `http://localhost:8001/docs` and `http://localhost:8001/redoc`
 
 ```bash
 # Mock mode

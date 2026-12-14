@@ -18,7 +18,8 @@
 | Citation & Refusal Gate | Reject unsupported claims, enforce inline source spans, and abstain when top-k evidence falls below threshold | `shared/contracts/` |
 | Telemetry & Eval | Emit correlation-linked retrieval/grounding events and measure citation precision & refusal accuracy | `shared/telemetry/`, `shared/data/golden-sets/` |
 
-## Project Structure
+## Local Interface & Project Structure
 
+- **Planned Service Interfaces (`:8002`):** Lightweight FastAPI Web UI (`/`) for interactive tenant-scoped query testing, citation span inspection, and refusal verification, alongside Swagger UI (`/docs`) — following the same pattern as [01-document-intelligence](../01-document-intelligence/README.md).
 - `engagement/` — FDE discovery, workflow, RACI, privacy review, metrics, and handover templates (`00`–`12`).
 - `src/`, `configs/`, `eval/`, `tests/`, `demo/`, `evidence/` — Ready for Project 02 implementation.

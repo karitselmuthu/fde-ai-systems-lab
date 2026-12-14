@@ -18,7 +18,8 @@
 | Failure-Mode Triage | Cluster low-confidence, refusal, and approval-escalation patterns for weekly review | `shared/mock_customer/approvals/` |
 | Release Gate & Handover | Enforce SLO, security, and failover checks prior to customer operations sign-off | `tests/`, `docs/fde-playbook/handover-and-operations.md` |
 
-## Project Structure
+## Local Interface & Project Structure
 
+- **Planned Service Interfaces (`:8004`):** Lightweight FastAPI Web UI (`/`) for reviewing aggregated telemetry, failure-mode clusters, golden-set regression results, and release-gate status, alongside Swagger UI (`/docs`) — following the same pattern as [01-document-intelligence](../01-document-intelligence/README.md).
 - `engagement/` — FDE discovery, workflow, RACI, privacy review, metrics, and handover templates (`00`–`12`).
 - `src/`, `configs/`, `eval/`, `tests/`, `demo/`, `evidence/` — Ready for Project 04 implementation.
