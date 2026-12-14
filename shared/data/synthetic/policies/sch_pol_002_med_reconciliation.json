@@ -1,0 +1,14 @@
+{
+  "doc_id": "SCH-POL-002",
+  "tenant_id": "saint-clare-health",
+  "title": "Inpatient Medication Reconciliation SOP",
+  "department": "Inpatient Nursing & Pharmacy",
+  "acl_groups": ["clinical", "nurse", "physician"],
+  "sensitivity": "clinical_sop",
+  "effective_date": "2026-03-01",
+  "sections": {
+    "Admission Timing": "An admission Best Possible Medication History (BPMH) must be completed and reconciled against active inpatient orders within 24 hours of inpatient admission.",
+    "Two-Source Verification": "Nurses and pharmacists must verify the home medication list using at least two independent sources, such as patient/caregiver interview, outpatient pharmacy dispense history, or external EHR record.",
+    "High-Alert Medications": "High-alert medications including warfarin, direct oral anticoagulants, insulin, and concentrated opioids require an independent double-check by a second licensed clinician before first administration."
+  }
+}

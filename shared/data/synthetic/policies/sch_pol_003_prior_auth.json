@@ -1,0 +1,14 @@
+{
+  "doc_id": "SCH-POL-003",
+  "tenant_id": "saint-clare-health",
+  "title": "Outpatient Imaging & Specialty Prior Authorization Policy",
+  "department": "Revenue Cycle & Prior Auth",
+  "acl_groups": ["billing", "clinical", "compliance"],
+  "sensitivity": "internal_sop",
+  "effective_date": "2026-02-10",
+  "sections": {
+    "Submission Lead Time": "Non-emergent outpatient MRI, CT, and PET imaging orders require insurance prior authorization verification at least 72 hours prior to the scheduled appointment.",
+    "Emergent Exemptions": "Emergency Department and inpatient stat imaging orders are exempt from pre-service prior authorization and follow retrospective medical necessity review within 48 hours.",
+    "Missing Authorization Handling": "If prior authorization is pending or denied 24 hours before a routine outpatient scan, Patient Access must reschedule the appointment and notify the ordering clinic."
+  }
+}

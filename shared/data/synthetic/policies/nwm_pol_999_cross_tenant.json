@@ -1,0 +1,12 @@
+{
+  "doc_id": "NWM-POL-999",
+  "tenant_id": "northwind-mutual",
+  "title": "Northwind Mutual Underwriting Authority Matrix",
+  "department": "Underwriting",
+  "acl_groups": ["all_staff"],
+  "sensitivity": "internal_sop",
+  "effective_date": "2026-01-01",
+  "sections": {
+    "Commercial Auto Thresholds": "Northwind Mutual underwriters may bind commercial auto fleets up to $250,000 without home-office referral."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "doc_id": "SCH-POL-001",
+  "tenant_id": "saint-clare-health",
+  "title": "HIPAA Privacy & Breach Notification Policy",
+  "department": "Privacy & Risk Compliance",
+  "acl_groups": ["all_staff", "clinical", "compliance"],
+  "sensitivity": "internal_sop",
+  "effective_date": "2026-01-15",
+  "sections": {
+    "Immediate Containment": "Workforce members who discover an unauthorized disclosure or misdirected PHI fax/email must contain the incident and report to the Privacy Hotline within 1 hour of discovery.",
+    "Privacy Officer Assessment": "The Privacy Officer documents the four-factor risk assessment within 24 hours to determine whether a reportable breach occurred.",
+    "External Reporting": "Confirmed reportable breaches affecting fewer than 500 individuals are logged for annual HHS OCR submission, while breaches affecting 500 or more individuals require notification to patients and HHS OCR without unreasonable delay and no later than 60 calendar days."
+  }
+}

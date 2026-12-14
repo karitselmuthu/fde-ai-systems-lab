@@ -1,0 +1,13 @@
+{
+  "doc_id": "SCH-POL-005",
+  "tenant_id": "saint-clare-health",
+  "title": "Restricted Sentinel-Event & Peer-Review Committee Charter",
+  "department": "Privacy & Risk Compliance",
+  "acl_groups": ["compliance_only"],
+  "sensitivity": "restricted_compliance",
+  "effective_date": "2026-01-01",
+  "sections": {
+    "Root Cause Analysis Confidentiality": "All sentinel-event root cause analysis (RCA) transcripts, peer-review deliberations, and morbidity committee minutes are privileged under state peer-review statute and must remain strictly restricted to Risk Compliance Officers.",
+    "Mandatory Escalation Window": "Sentinel events must be convened for formal RCA within 45 calendar days and stored solely in the encrypted Compliance Vault, never in general staff portals."
+  }
+}

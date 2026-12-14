@@ -1,0 +1,13 @@
+{
+  "doc_id": "SCH-POL-004",
+  "tenant_id": "saint-clare-health",
+  "title": "After-Hours Clinical & EHR Downtime Escalation Matrix",
+  "department": "Clinical Operations & IT",
+  "acl_groups": ["all_staff", "clinical"],
+  "sensitivity": "internal_sop",
+  "effective_date": "2026-04-01",
+  "sections": {
+    "Clinical Deterioration": "For acute clinical deterioration or Rapid Response activation between 19:00 and 07:00, page the in-house nocturnist via extension 4400 and notify the Nursing Supervisor.",
+    "EHR Downtime Procedure": "During unplanned EHR outages lasting more than 15 minutes, units switch to downtime paper MAR packets stored in the charge nurse binder and call the IT Command Desk at extension 5100."
+  }
+}
