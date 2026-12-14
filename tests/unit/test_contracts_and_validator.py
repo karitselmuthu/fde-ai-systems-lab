@@ -13,10 +13,12 @@ from shared.contracts.claims import (  # noqa: E402
     ExtractedField,
     RoutingDecision,
 )
-from shared.telemetry.audit_events import redact_pii  # noqa: E402
+from shared.telemetry.audit_events import extract_token_usage, redact_pii  # noqa: E402
 from src.config import RoutingConfig  # noqa: E402
+from src.extractor import BaseClaimExtractor  # noqa: E402
+from src.pipeline import DocumentIntelligencePipeline  # noqa: E402
 from src.router import route_claim  # noqa: E402
-from src.validator import validate_extraction  # noqa: E402
+from src.validator import is_precheck_unreadable, validate_extraction  # noqa: E402
 
 _mark = suite_marker("unit")
 if _mark is not None:
@@ -63,6 +65,50 @@ class TestContractsAndValidatorUnit(unittest.TestCase):
         self.assertEqual(redacted["email"], "[REDACTED_EMAIL]")
         self.assertEqual(redacted["meta"][0], "[REDACTED_PHONE]")
         self.assertEqual(redacted["meta"][1]["ssn"], "[REDACTED_SSN]")
+
+    def test_unreadable_scan_short_circuits_before_llm_extractor(self) -> None:
+        class _CountingExtractor(BaseClaimExtractor):
+            provider_name = "mock-counting"
+            model_name = "counting-v1"
+
+            def __init__(self) -> None:
+                self.calls = 0
+
+            def extract(self, document: ClaimDocumentInput) -> ClaimExtraction:
+                self.calls += 1
+                raise AssertionError("Extractor must not be called on corrupted/empty scans")
+
+        extractor = _CountingExtractor()
+        pipeline = DocumentIntelligencePipeline(extractor=extractor)
+        corrupted = ClaimDocumentInput(
+            document_id="BAD-SCAN-1",
+            tenant_id="northwind-mutual",
+            raw_text="CORRUPTED_SCAN_IMAGE_NO_OCR_TEXT",
+        )
+        self.assertTrue(is_precheck_unreadable(corrupted))
+        result = pipeline.process(corrupted)
+        self.assertEqual(extractor.calls, 0)
+        self.assertEqual(result.decision, RoutingDecision.REJECT)
+        self.assertIn("UNREADABLE_DOCUMENT", result.review_reasons)
+        self.assertEqual(result.token_usage, {})
+        events = pipeline.audit_log.list_events(tenant_id="northwind-mutual")
+        self.assertTrue(any(e.payload.get("skipped_llm") is True for e in events))
+
+    def test_extract_token_usage_normalizes_valid_counters(self) -> None:
+        usage = extract_token_usage(
+            {
+                "usage": {
+                    "prompt_tokens": 210,
+                    "completion_tokens": 85,
+                    "total_tokens": 295,
+                    "ignored_bool": True,
+                }
+            }
+        )
+        expected = {"prompt_tokens": 210, "completion_tokens": 85, "total_tokens": 295}
+        self.assertEqual(usage, expected)
+        self.assertEqual(extract_token_usage({"usage": {"prompt_tokens": -5}}), {})
+        self.assertEqual(extract_token_usage({}), {})
 
 
 if __name__ == "__main__":

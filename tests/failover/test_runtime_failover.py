@@ -82,6 +82,54 @@ class TestRuntimeFailover(unittest.TestCase):
         with self.assertRaises(ValueError):
             build_extractor(RuntimeConfig(provider="unknown_provider"))
 
+    def test_openai_compatible_sends_max_tokens_and_logs_usage(self) -> None:
+        extractor = OpenAICompatibleClaimExtractor(
+            RuntimeConfig(
+                provider="openai_compatible",
+                base_url="http://localhost:11434/v1",
+                max_tokens=800,
+            )
+        )
+        pipeline = DocumentIntelligencePipeline(extractor=extractor)
+        doc = ClaimDocumentInput(
+            document_id="COST-001",
+            tenant_id="northwind-mutual",
+            raw_text="Policy Number: NM-AU-482910\nClaimant Name: Jordan Alvarez",
+        )
+        captured_bodies: list[dict] = []
+
+        def _fake_urlopen(req: object, timeout: float = 0.0) -> _FakeHTTPResponse:
+            raw_body = req.data.decode("utf-8")  # type: ignore[attr-defined]
+            captured_bodies.append(json.loads(raw_body))
+            content = {
+                "policy_number": {"value": "NM-AU-482910", "confidence": 0.97},
+                "claimant_name": {"value": "Jordan Alvarez", "confidence": 0.96},
+                "incident_date": {"value": "2026-11-28", "confidence": 0.96},
+                "loss_type": {"value": "auto_collision", "confidence": 0.96},
+                "claimed_amount": {"value": 1500.0, "confidence": 0.97},
+            }
+            return _FakeHTTPResponse(
+                {
+                    "choices": [{"message": {"content": json.dumps(content)}}],
+                    "usage": {"prompt_tokens": 310, "completion_tokens": 90, "total_tokens": 400},
+                }
+            )
+
+        with patch("urllib.request.urlopen", side_effect=_fake_urlopen):
+            res = pipeline.process(doc)
+
+        self.assertEqual(captured_bodies[0]["max_tokens"], 800)
+        self.assertEqual(
+            res.token_usage,
+            {"prompt_tokens": 310, "completion_tokens": 90, "total_tokens": 400},
+        )
+        routed = [
+            e
+            for e in pipeline.audit_log.list_events(tenant_id="northwind-mutual")
+            if e.event_type == "ROUTING_DECISION"
+        ]
+        self.assertEqual(routed[0].payload["token_usage"]["total_tokens"], 400)
+
 
 if __name__ == "__main__":
     unittest.main()

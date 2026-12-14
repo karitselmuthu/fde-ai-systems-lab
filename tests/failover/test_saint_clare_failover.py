@@ -127,3 +127,44 @@ class TestSaintClareFailover(unittest.TestCase):
             OpenAICompatibleAnswerGenerator(
                 RuntimeConfig(provider="openai_compatible", base_url="file:///etc/passwd")
             )
+
+    def test_openai_compatible_sends_max_tokens_and_records_usage(self) -> None:
+        generator = OpenAICompatibleAnswerGenerator(
+            RuntimeConfig(
+                provider="openai_compatible",
+                base_url="http://localhost:11434/v1",
+                model="llama3.2",
+                max_tokens=512,
+            )
+        )
+        service = KnowledgeCopilotService(generator=generator)
+        captured_bodies: list[dict[str, Any]] = []
+
+        def _fake_urlopen(req: object, timeout: float = 0.0) -> _FakeHTTPResponse:
+            raw_body = req.data.decode("utf-8")  # type: ignore[attr-defined]
+            captured_bodies.append(json.loads(raw_body))
+            content = {
+                "answer": "Report unauthorized PHI disclosures within 1 hour. [SCH-POL-001-C1]",
+                "cited_chunk_ids": ["SCH-POL-001-C1"],
+            }
+            return _FakeHTTPResponse(
+                {
+                    "choices": [{"message": {"content": json.dumps(content)}}],
+                    "usage": {"prompt_tokens": 420, "completion_tokens": 48, "total_tokens": 468},
+                }
+            )
+
+        with patch("urllib.request.urlopen", side_effect=_fake_urlopen):
+            resp = service.answer_query(self._hipaa_request())
+
+        self.assertEqual(captured_bodies[0]["max_tokens"], 512)
+        self.assertEqual(
+            resp.token_usage,
+            {"prompt_tokens": 420, "completion_tokens": 48, "total_tokens": 468},
+        )
+        answered_evts = [
+            e
+            for e in service.audit_log.list_events(tenant_id="saint-clare-health")
+            if e.event_type == "QUERY_ANSWERED"
+        ]
+        self.assertEqual(answered_evts[0].payload["token_usage"]["total_tokens"], 468)
