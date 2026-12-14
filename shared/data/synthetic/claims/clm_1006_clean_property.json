@@ -1,0 +1,8 @@
+{
+  "document_id": "CLM-1006",
+  "tenant_id": "northwind-mutual",
+  "source_channel": "broker_portal",
+  "document_type": "fnol",
+  "received_at": "2026-12-06T10:30:00Z",
+  "raw_text": "NORTHWIND MUTUAL - PROPERTY WATER LOSS\nPolicy Number: NM-HO-609412\nClaimant Name: Hannah Kowalski\nIncident Date: 2026-12-04\nLoss Type: property_water\nClaimed Amount: $5,320.00\nVehicle/Property ID: PROP-812-PINE-LN\nLocation: Grand Rapids, MI\nRepair Vendor: Great Lakes Mitigation\nSummary: Burst supply line under second-floor vanity caused drywall and flooring damage in hallway. Mitigation dry-out completed."
+}

@@ -1,0 +1,212 @@
+[
+  {
+    "document": {
+      "document_id": "GLD-001",
+      "tenant_id": "northwind-mutual",
+      "source_channel": "broker_portal",
+      "document_type": "fnol",
+      "raw_text": "NORTHWIND MUTUAL - FIRST NOTICE OF LOSS\nPolicy Number: NM-AU-482910\nClaimant Name: Jordan Alvarez\nIncident Date: 2026-11-28\nLoss Type: auto_collision\nClaimed Amount: $2,450.00\nVehicle/Property ID: VIN-1HGCM82633A004352\nLocation: Columbus, OH\nRepair Vendor: Buckeye Collision Center\nSummary: Rear bumper and tail light damaged in low-speed parking lot backing incident."
+    },
+    "expected_fields": {
+      "policy_number": "NM-AU-482910",
+      "claimant_name": "Jordan Alvarez",
+      "incident_date": "2026-11-28",
+      "loss_type": "auto_collision",
+      "claimed_amount": 2450.0,
+      "vehicle_or_property_id": "VIN-1HGCM82633A004352",
+      "location": "Columbus, OH",
+      "repair_vendor": "Buckeye Collision Center"
+    },
+    "expected_decision": "auto_accept",
+    "requires_human_review": false
+  },
+  {
+    "document": {
+      "document_id": "GLD-002",
+      "tenant_id": "northwind-mutual",
+      "source_channel": "broker_portal",
+      "document_type": "fnol",
+      "raw_text": "NORTHWIND MUTUAL - PROPERTY WATER LOSS\nPolicy Number: NM-HO-609412\nClaimant Name: Hannah Kowalski\nIncident Date: 2026-12-04\nLoss Type: property_water\nClaimed Amount: $5,320.00\nVehicle/Property ID: PROP-812-PINE-LN\nLocation: Grand Rapids, MI\nRepair Vendor: Great Lakes Mitigation\nSummary: Burst supply line under second-floor vanity caused drywall and flooring damage."
+    },
+    "expected_fields": {
+      "policy_number": "NM-HO-609412",
+      "claimant_name": "Hannah Kowalski",
+      "incident_date": "2026-12-04",
+      "loss_type": "property_water",
+      "claimed_amount": 5320.0,
+      "vehicle_or_property_id": "PROP-812-PINE-LN",
+      "location": "Grand Rapids, MI",
+      "repair_vendor": "Great Lakes Mitigation"
+    },
+    "expected_decision": "auto_accept",
+    "requires_human_review": false
+  },
+  {
+    "document": {
+      "document_id": "GLD-003",
+      "tenant_id": "northwind-mutual",
+      "source_channel": "broker_portal",
+      "document_type": "fnol",
+      "raw_text": "NORTHWIND MUTUAL - AUTO GLASS CLAIM\nPolicy Number: NM-AU-118290\nClaimant Name: Samuel Okafor\nIncident Date: 2026-12-01\nLoss Type: auto_glass\nClaimed Amount: $890.00\nVehicle/Property ID: VIN-3FA6P0H79HR112233\nLocation: Milwaukee, WI\nRepair Vendor: Northshore Auto Glass\nSummary: Highway stone chip cracked front windshield beyond repair."
+    },
+    "expected_fields": {
+      "policy_number": "NM-AU-118290",
+      "claimant_name": "Samuel Okafor",
+      "incident_date": "2026-12-01",
+      "loss_type": "auto_glass",
+      "claimed_amount": 890.0,
+      "vehicle_or_property_id": "VIN-3FA6P0H79HR112233",
+      "location": "Milwaukee, WI",
+      "repair_vendor": "Northshore Auto Glass"
+    },
+    "expected_decision": "auto_accept",
+    "requires_human_review": false
+  },
+  {
+    "document": {
+      "document_id": "GLD-004",
+      "tenant_id": "northwind-mutual",
+      "source_channel": "document_portal",
+      "document_type": "fnol",
+      "raw_text": "NORTHWIND MUTUAL - PROPERTY WIND CLAIM\nPolicy Number: NM-HO-884120\nClaimant Name: Claire Bennett\nIncident Date: 2026-11-25\nLoss Type: property_wind\nClaimed Amount: $4,150.00\nVehicle/Property ID: PROP-29-ELM-AVE\nLocation: Omaha, NE\nRepair Vendor: Prairie Ridge Contracting\nSummary: High wind gusts tore off 24 feet of backyard cedar fencing and gutter downspout."
+    },
+    "expected_fields": {
+      "policy_number": "NM-HO-884120",
+      "claimant_name": "Claire Bennett",
+      "incident_date": "2026-11-25",
+      "loss_type": "property_wind",
+      "claimed_amount": 4150.0,
+      "vehicle_or_property_id": "PROP-29-ELM-AVE",
+      "location": "Omaha, NE",
+      "repair_vendor": "Prairie Ridge Contracting"
+    },
+    "expected_decision": "auto_accept",
+    "requires_human_review": false
+  },
+  {
+    "document": {
+      "document_id": "GLD-005",
+      "tenant_id": "northwind-mutual",
+      "source_channel": "broker_portal",
+      "document_type": "fnol",
+      "raw_text": "NORTHWIND MUTUAL - AUTO COMPREHENSIVE\nPolicy Number: NM-AU-992310\nClaimant Name: David Park\nIncident Date: 2026-12-03\nLoss Type: auto_theft_vandalism\nClaimed Amount: $1,760.00\nVehicle/Property ID: VIN-KM8J3CA46JU654321\nLocation: Minneapolis, MN\nRepair Vendor: Twin Cities Collision\nSummary: Passenger side window shattered and door lock damaged overnight."
+    },
+    "expected_fields": {
+      "policy_number": "NM-AU-992310",
+      "claimant_name": "David Park",
+      "incident_date": "2026-12-03",
+      "loss_type": "auto_theft_vandalism",
+      "claimed_amount": 1760.0,
+      "vehicle_or_property_id": "VIN-KM8J3CA46JU654321",
+      "location": "Minneapolis, MN",
+      "repair_vendor": "Twin Cities Collision"
+    },
+    "expected_decision": "auto_accept",
+    "requires_human_review": false
+  },
+  {
+    "document": {
+      "document_id": "GLD-006",
+      "tenant_id": "northwind-mutual",
+      "source_channel": "email_attachment",
+      "document_type": "repair_estimate",
+      "raw_text": "MIDWEST AUTO BODY - PRELIMINARY ESTIMATE (FAX SCAN)\nPolicy Number: NM-AU-771204?\nClaimant Name: Priya Ramanathan\nIncident Date: 2026-11-29\nLoss Type: auto_collision\nParts Subtotal: $3,120.00\nPolicy Deductible: $1,000.00\nTotal Repair Estimate: $4,820.00\nVehicle/Property ID: VIN-5YJ3E1EA7MF091122\nLocation: Naperville, IL\nRepair Vendor: Midwest Auto Body LLC\nSummary: Front quarter panel replacement. OCR note: policy suffix smudged."
+    },
+    "expected_fields": {
+      "policy_number": "NM-AU-771204",
+      "claimant_name": "Priya Ramanathan",
+      "incident_date": "2026-11-29",
+      "loss_type": "auto_collision",
+      "claimed_amount": 4820.0,
+      "vehicle_or_property_id": "VIN-5YJ3E1EA7MF091122",
+      "location": "Naperville, IL",
+      "repair_vendor": "Midwest Auto Body LLC"
+    },
+    "expected_decision": "human_review",
+    "requires_human_review": true
+  },
+  {
+    "document": {
+      "document_id": "GLD-007",
+      "tenant_id": "northwind-mutual",
+      "source_channel": "document_portal",
+      "document_type": "fnol",
+      "raw_text": "NORTHWIND MUTUAL - PROPERTY LOSS NOTICE\nPolicy Number: NM-HO-339104\nClaimant Name: Marcus Holloway\nIncident Date: 2026-11-30\nLoss Type: property_hail\nClaimed Amount: $24,500.00\nVehicle/Property ID: PROP-4418-OAK-RD\nLocation: Des Moines, IA\nRepair Vendor: Heartland Roofing & Restoration\nSummary: Severe hailstorm damaged roof shingles and garage skylights."
+    },
+    "expected_fields": {
+      "policy_number": "NM-HO-339104",
+      "claimant_name": "Marcus Holloway",
+      "incident_date": "2026-11-30",
+      "loss_type": "property_hail",
+      "claimed_amount": 24500.0,
+      "vehicle_or_property_id": "PROP-4418-OAK-RD",
+      "location": "Des Moines, IA",
+      "repair_vendor": "Heartland Roofing & Restoration"
+    },
+    "expected_decision": "human_review",
+    "requires_human_review": true
+  },
+  {
+    "document": {
+      "document_id": "GLD-008",
+      "tenant_id": "northwind-mutual",
+      "source_channel": "email_attachment",
+      "document_type": "police_report",
+      "raw_text": "INCIDENT REPORT SUMMARY\nPolicy Number: NM-AU-510293\nClaimant Name: Tessa Lindqvist\nLoss Type: auto_collision\nClaimed Amount: $6,750.00\nVehicle/Property ID: VIN-2T1BURHE5JC018844\nLocation: Madison, WI\nRepair Vendor: Badger State Auto\nSummary: Intersection side-impact collision. Driver transported to clinic for neck and back bodily injury evaluation."
+    },
+    "expected_fields": {
+      "policy_number": "NM-AU-510293",
+      "claimant_name": "Tessa Lindqvist",
+      "incident_date": null,
+      "loss_type": "auto_collision",
+      "claimed_amount": 6750.0,
+      "vehicle_or_property_id": "VIN-2T1BURHE5JC018844",
+      "location": "Madison, WI",
+      "repair_vendor": "Badger State Auto"
+    },
+    "expected_decision": "human_review",
+    "requires_human_review": true
+  },
+  {
+    "document": {
+      "document_id": "GLD-009",
+      "tenant_id": "northwind-mutual",
+      "source_channel": "broker_portal",
+      "document_type": "fnol",
+      "raw_text": "NORTHWIND MUTUAL - FIRST NOTICE OF LOSS\nPolicy Number: BADPOL-99\nClaimant Name: Kevin Morales\nIncident Date: 2028-04-01\nLoss Type: auto_collision\nClaimed Amount: $3,200.00\nVehicle/Property ID: VIN-1C4RJFBG8EC123456\nLocation: Toledo, OH\nRepair Vendor: Maumee Valley Body\nSummary: Minor fender scrape; policy code and incident date entered incorrectly on broker form."
+    },
+    "expected_fields": {
+      "policy_number": "BADPOL-99",
+      "claimant_name": "Kevin Morales",
+      "incident_date": "2028-04-01",
+      "loss_type": "auto_collision",
+      "claimed_amount": 3200.0,
+      "vehicle_or_property_id": "VIN-1C4RJFBG8EC123456",
+      "location": "Toledo, OH",
+      "repair_vendor": "Maumee Valley Body"
+    },
+    "expected_decision": "human_review",
+    "requires_human_review": true
+  },
+  {
+    "document": {
+      "document_id": "GLD-010",
+      "tenant_id": "northwind-mutual",
+      "source_channel": "email_attachment",
+      "document_type": "invoice",
+      "raw_text": "%%CORRUPTED_SCAN_NO_TEXT_RECOVERED%%"
+    },
+    "expected_fields": {
+      "policy_number": null,
+      "claimant_name": null,
+      "incident_date": null,
+      "loss_type": null,
+      "claimed_amount": null,
+      "vehicle_or_property_id": null,
+      "location": null,
+      "repair_vendor": null
+    },
+    "expected_decision": "reject",
+    "requires_human_review": false
+  }
+]

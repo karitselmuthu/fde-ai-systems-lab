@@ -1,0 +1,8 @@
+{
+  "document_id": "CLM-1005",
+  "tenant_id": "northwind-mutual",
+  "source_channel": "email_attachment",
+  "document_type": "invoice",
+  "received_at": "2026-12-05T08:10:00Z",
+  "raw_text": "%%CORRUPTED_SCAN_NO_TEXT_RECOVERED%%"
+}

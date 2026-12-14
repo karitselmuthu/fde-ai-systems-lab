@@ -1,0 +1,8 @@
+{
+  "document_id": "CLM-1001",
+  "tenant_id": "northwind-mutual",
+  "source_channel": "broker_portal",
+  "document_type": "fnol",
+  "received_at": "2026-12-01T09:15:00Z",
+  "raw_text": "NORTHWIND MUTUAL - FIRST NOTICE OF LOSS\nPolicy Number: NM-AU-482910\nClaimant Name: Jordan Alvarez\nContact: jordan.alvarez@example.com | 555-234-8910\nIncident Date: 2026-11-28\nLoss Type: auto_collision\nClaimed Amount: $2,450.00\nVehicle/Property ID: VIN-1HGCM82633A004352\nLocation: Columbus, OH\nRepair Vendor: Buckeye Collision Center\nSummary: Rear bumper and tail light damaged in low-speed parking lot backing incident. No injuries reported."
+}

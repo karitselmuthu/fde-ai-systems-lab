@@ -1,0 +1,8 @@
+{
+  "document_id": "CLM-1004",
+  "tenant_id": "northwind-mutual",
+  "source_channel": "email_attachment",
+  "document_type": "police_report",
+  "received_at": "2026-12-04T16:40:00Z",
+  "raw_text": "INCIDENT REPORT SUMMARY\nPolicy Number: NM-AU-510293\nClaimant Name: Tessa Lindqvist\nLoss Type: auto_collision\nClaimed Amount: $6,750.00\nVehicle/Property ID: VIN-2T1BURHE5JC018844\nLocation: Madison, WI\nRepair Vendor: Badger State Auto\nSummary: Intersection side-impact collision. Driver transported to clinic for neck and back bodily injury evaluation. Exact date of loss omitted from fax cover."
+}

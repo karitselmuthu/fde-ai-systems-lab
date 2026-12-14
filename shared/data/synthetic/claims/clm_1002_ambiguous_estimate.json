@@ -1,0 +1,8 @@
+{
+  "document_id": "CLM-1002",
+  "tenant_id": "northwind-mutual",
+  "source_channel": "email_attachment",
+  "document_type": "repair_estimate",
+  "received_at": "2026-12-02T14:22:00Z",
+  "raw_text": "MIDWEST AUTO BODY - PRELIMINARY ESTIMATE (FAX SCAN)\nPolicy Number: NM-AU-771204?\nClaimant Name: Priya Ramanathan\nIncident Date: 2026-11-29\nLoss Type: auto_collision\nParts Subtotal: $3,120.00\nPolicy Deductible: $1,000.00\nTotal Repair Estimate: $4,820.00\nVehicle/Property ID: VIN-5YJ3E1EA7MF091122\nLocation: Naperville, IL\nRepair Vendor: Midwest Auto Body LLC\nSummary: Front quarter panel replacement and headlight alignment. OCR note: policy suffix slightly smudged."
+}

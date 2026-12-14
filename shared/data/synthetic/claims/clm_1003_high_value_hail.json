@@ -1,0 +1,8 @@
+{
+  "document_id": "CLM-1003",
+  "tenant_id": "northwind-mutual",
+  "source_channel": "document_portal",
+  "document_type": "fnol",
+  "received_at": "2026-12-03T11:05:00Z",
+  "raw_text": "NORTHWIND MUTUAL - PROPERTY LOSS NOTICE\nPolicy Number: NM-HO-339104\nClaimant Name: Marcus Holloway\nIncident Date: 2026-11-30\nLoss Type: property_hail\nClaimed Amount: $24,500.00\nVehicle/Property ID: PROP-4418-OAK-RD\nLocation: Des Moines, IA\nRepair Vendor: Heartland Roofing & Restoration\nSummary: Severe hailstorm damaged architectural shingle roof and detached garage skylights. Full roof tear-off estimate attached."
+}
