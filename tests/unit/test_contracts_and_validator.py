@@ -1,22 +1,11 @@
 from __future__ import annotations
 
-import sys
 import unittest
 from datetime import date
-from pathlib import Path
 
-try:
-    import pytest
+from tests._helpers import ensure_project_01_on_path, suite_marker
 
-    pytestmark = pytest.mark.unit
-except ImportError:
-    pass
-
-REPO_ROOT = Path(__file__).resolve().parents[2]
-PROJECT_01_ROOT = REPO_ROOT / "projects" / "01-document-intelligence"
-for path in (str(REPO_ROOT), str(PROJECT_01_ROOT)):
-    if path not in sys.path:
-        sys.path.insert(0, path)
+ensure_project_01_on_path()
 
 from shared.contracts.claims import (  # noqa: E402
     ClaimDocumentInput,
@@ -28,6 +17,10 @@ from shared.telemetry.audit_events import redact_pii  # noqa: E402
 from src.config import RoutingConfig  # noqa: E402
 from src.router import route_claim  # noqa: E402
 from src.validator import validate_extraction  # noqa: E402
+
+_mark = suite_marker("unit")
+if _mark is not None:
+    pytestmark = _mark
 
 
 class TestContractsAndValidatorUnit(unittest.TestCase):

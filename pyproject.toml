@@ -62,7 +62,12 @@ select = ["E", "F", "I", "UP", "B", "SIM", "S"]
 "projects/*/tests/**/*.py" = ["S101", "S105", "S106", "S108", "S603", "S607"]
 
 [tool.bandit]
-exclude_dirs = ["tests", "projects/01-document-intelligence/tests", ".venv"]
+exclude_dirs = [
+    "tests",
+    "projects/01-document-intelligence/tests",
+    "projects/02-knowledge-copilot/tests",
+    ".venv",
+]
 skips = ["B101"]
 
 [tool.ruff.lint.isort]

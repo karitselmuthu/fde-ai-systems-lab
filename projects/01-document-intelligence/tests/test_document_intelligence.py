@@ -5,11 +5,13 @@ import unittest
 from datetime import date
 from pathlib import Path
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
-REPO_ROOT = PROJECT_ROOT.parents[1]
-for path in (str(REPO_ROOT), str(PROJECT_ROOT)):
-    if path not in sys.path:
-        sys.path.insert(0, path)
+REPO_ROOT = Path(__file__).resolve().parents[3]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from tests._helpers import ensure_project_01_on_path  # noqa: E402
+
+ensure_project_01_on_path()
 
 from eval.evaluate import run_evaluation  # noqa: E402
 from shared.contracts.claims import (  # noqa: E402

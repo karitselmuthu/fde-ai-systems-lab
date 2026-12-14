@@ -1,24 +1,17 @@
 from __future__ import annotations
 
-import sys
 import unittest
 from datetime import date
-from pathlib import Path
 
-try:
-    import pytest
+from tests._helpers import ensure_project_01_on_path, suite_marker
 
-    pytestmark = pytest.mark.acceptance
-except ImportError:
-    pass
-
-REPO_ROOT = Path(__file__).resolve().parents[2]
-PROJECT_01_ROOT = REPO_ROOT / "projects" / "01-document-intelligence"
-for path in (str(REPO_ROOT), str(PROJECT_01_ROOT)):
-    if path not in sys.path:
-        sys.path.insert(0, path)
+ensure_project_01_on_path()
 
 from eval.evaluate import run_evaluation  # noqa: E402
+
+_mark = suite_marker("acceptance")
+if _mark is not None:
+    pytestmark = _mark
 
 
 class TestNorthwindAcceptance(unittest.TestCase):
