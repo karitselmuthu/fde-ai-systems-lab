@@ -20,6 +20,7 @@ class RuntimeConfig(BaseModel):
     model: str = "llama3.2"
     api_key: str = ""
     timeout_seconds: float = 15.0
+    max_tokens: int = 512
 
 
 class RetrievalConfig(BaseModel):
@@ -101,4 +102,6 @@ def load_copilot_config(config_path: Path | None = None) -> CopilotConfig:
         cfg.runtime.model = env_model
     if env_api_key := os.getenv("LLM_API_KEY"):
         cfg.runtime.api_key = env_api_key
+    if (env_max_tokens := os.getenv("LLM_MAX_TOKENS")) and env_max_tokens.isdigit():
+        cfg.runtime.max_tokens = max(1, int(env_max_tokens))
     return cfg

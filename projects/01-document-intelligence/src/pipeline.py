@@ -20,7 +20,7 @@ from shared.telemetry.correlation import new_correlation_id
 from src.config import PipelineConfig, load_pipeline_config
 from src.extractor import BaseClaimExtractor, ExtractionError, build_extractor
 from src.router import route_claim
-from src.validator import validate_extraction
+from src.validator import is_precheck_unreadable, validate_extraction
 
 
 class DocumentIntelligencePipeline:
@@ -64,37 +64,50 @@ class DocumentIntelligencePipeline:
         validation_issues: list[ValidationIssue] = []
         review_reasons: list[str] = []
         flagged_fields: list[str] = []
+        token_usage: dict[str, int] = {}
+        skipped_llm = False
 
-        try:
-            extraction = self.extractor.extract(document)
-        except ExtractionError as exc:
-            # Fail safe: never silently drop a claim when the LLM runtime fails.
+        if is_precheck_unreadable(document):
+            # Cost & latency guard: avoid spending LLM tokens on empty or corrupted scans.
+            skipped_llm = True
             extraction = ClaimExtraction()
-            decision = RoutingDecision.HUMAN_REVIEW
-            review_reasons = ["EXTRACTION_FAILED"]
-            flagged_fields = ["raw_text"]
-            validation_issues = [
-                ValidationIssue(
-                    field="raw_text",
-                    severity="error",
-                    code="EXTRACTION_FAILED",
-                    message=str(exc),
-                )
-            ]
-            self.audit_log.emit(
-                tenant_id=document.tenant_id,
-                component="doc_intel_pipeline",
-                event_type="EXTRACTION_FAILED",
-                correlation_id=corr_id,
-                payload={"document_id": document.document_id, "error": str(exc)},
-            )
-        else:
             validation_issues = validate_extraction(
                 document, extraction, reference_date=reference_date
             )
             decision, review_reasons, flagged_fields = route_claim(
                 extraction, validation_issues, self.config.routing
             )
+        else:
+            try:
+                extraction, token_usage = self.extractor.extract_with_usage(document)
+            except ExtractionError as exc:
+                # Fail safe: never silently drop a claim when the LLM runtime fails.
+                extraction = ClaimExtraction()
+                decision = RoutingDecision.HUMAN_REVIEW
+                review_reasons = ["EXTRACTION_FAILED"]
+                flagged_fields = ["raw_text"]
+                validation_issues = [
+                    ValidationIssue(
+                        field="raw_text",
+                        severity="error",
+                        code="EXTRACTION_FAILED",
+                        message=str(exc),
+                    )
+                ]
+                self.audit_log.emit(
+                    tenant_id=document.tenant_id,
+                    component="doc_intel_pipeline",
+                    event_type="EXTRACTION_FAILED",
+                    correlation_id=corr_id,
+                    payload={"document_id": document.document_id, "error": str(exc)},
+                )
+            else:
+                validation_issues = validate_extraction(
+                    document, extraction, reference_date=reference_date
+                )
+                decision, review_reasons, flagged_fields = route_claim(
+                    extraction, validation_issues, self.config.routing
+                )
 
         review_item_id: str | None = None
         if decision == RoutingDecision.HUMAN_REVIEW:
@@ -121,6 +134,8 @@ class DocumentIntelligencePipeline:
                 "review_reasons": review_reasons,
                 "review_item_id": review_item_id,
                 "latency_ms": latency_ms,
+                "skipped_llm": skipped_llm,
+                "token_usage": token_usage,
                 "claimant_name": extraction.claimant_name.value,
             },
         )
@@ -137,4 +152,5 @@ class DocumentIntelligencePipeline:
             review_reasons=review_reasons,
             review_item_id=review_item_id,
             latency_ms=latency_ms,
+            token_usage=token_usage,
         )

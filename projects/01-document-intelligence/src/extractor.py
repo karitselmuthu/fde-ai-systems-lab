@@ -8,6 +8,7 @@ import urllib.request
 from abc import ABC, abstractmethod
 
 from shared.contracts.claims import ClaimDocumentInput, ClaimExtraction, ExtractedField
+from shared.telemetry.audit_events import extract_token_usage
 from src.config import RuntimeConfig
 
 
@@ -22,6 +23,12 @@ class BaseClaimExtractor(ABC):
     @abstractmethod
     def extract(self, document: ClaimDocumentInput) -> ClaimExtraction:
         """Extract typed claim fields with confidence and evidence spans."""
+
+    def extract_with_usage(
+        self, document: ClaimDocumentInput
+    ) -> tuple[ClaimExtraction, dict[str, int]]:
+        """Extract claim fields plus normalized LLM token usage when available."""
+        return self.extract(document), {}
 
 
 _LINE_FIELD_PATTERNS: dict[str, str] = {
@@ -132,8 +139,15 @@ class OpenAICompatibleClaimExtractor(BaseClaimExtractor):
         self._base_url = base_url
         self._api_key = runtime.api_key
         self._timeout = runtime.timeout_seconds
+        self._max_tokens = runtime.max_tokens
 
     def extract(self, document: ClaimDocumentInput) -> ClaimExtraction:
+        extraction, _ = self.extract_with_usage(document)
+        return extraction
+
+    def extract_with_usage(
+        self, document: ClaimDocumentInput
+    ) -> tuple[ClaimExtraction, dict[str, int]]:
         system_prompt = (
             "You extract Northwind Mutual insurance claim fields as strict JSON matching "
             "ClaimExtraction with fields: policy_number, claimant_name, incident_date, "
@@ -144,6 +158,7 @@ class OpenAICompatibleClaimExtractor(BaseClaimExtractor):
         body = {
             "model": self.model_name,
             "temperature": 0.0,
+            "max_tokens": self._max_tokens,
             "response_format": {"type": "json_object"},
             "messages": [
                 {"role": "system", "content": system_prompt},
@@ -170,7 +185,7 @@ class OpenAICompatibleClaimExtractor(BaseClaimExtractor):
         try:
             content = raw_payload["choices"][0]["message"]["content"]
             parsed = json.loads(content)
-            return ClaimExtraction.model_validate(parsed)
+            return ClaimExtraction.model_validate(parsed), extract_token_usage(raw_payload)
         except Exception as exc:
             raise ExtractionError(f"Invalid LLM JSON extraction output: {exc}") from exc
 

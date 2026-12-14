@@ -166,6 +166,7 @@ class KnowledgeCopilotService:
                 "role": identity.role,
                 "cited_chunks": [c.chunk_id for c in grounded.citations],
                 "latency_ms": latency_ms,
+                "token_usage": grounded.usage,
             },
         )
         return KnowledgeQueryResponse(
@@ -181,6 +182,7 @@ class KnowledgeCopilotService:
             retrieved_chunk_count=len(matches),
             denied_match_count=retrieval.denied_match_count,
             latency_ms=latency_ms,
+            token_usage=grounded.usage,
         )
 
     def _refuse(

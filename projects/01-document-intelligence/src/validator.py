@@ -17,10 +17,15 @@ _ALLOWED_LOSS_TYPES = {
 }
 
 
-def is_unreadable_document(document: ClaimDocumentInput, extraction: ClaimExtraction) -> bool:
-    """Detect corrupted or completely empty documents."""
+def is_precheck_unreadable(document: ClaimDocumentInput) -> bool:
+    """Detect empty or corrupted claim text before invoking any LLM extractor."""
     text = document.raw_text.strip()
-    if not text or len(text) < 20 or "CORRUPTED_SCAN" in text:
+    return not text or len(text) < 20 or "CORRUPTED_SCAN" in text
+
+
+def is_unreadable_document(document: ClaimDocumentInput, extraction: ClaimExtraction) -> bool:
+    """Detect corrupted, empty, or zero-extraction claim documents."""
+    if is_precheck_unreadable(document):
         return True
     tier1_values = [
         extraction.policy_number.value,

@@ -5,9 +5,10 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from abc import ABC, abstractmethod
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from shared.contracts.knowledge import Citation, PolicyChunk
+from shared.telemetry.audit_events import extract_token_usage
 from src.config import RuntimeConfig
 from src.retriever import RetrievedChunk
 
@@ -20,6 +21,7 @@ class GenerationError(RuntimeError):
 class GroundedAnswer:
     answer: str
     citations: list[Citation]
+    usage: dict[str, int] = field(default_factory=dict)
 
 
 class BaseAnswerGenerator(ABC):
@@ -74,6 +76,7 @@ class OpenAICompatibleAnswerGenerator(BaseAnswerGenerator):
         self._base_url = base_url
         self._api_key = runtime.api_key
         self._timeout = runtime.timeout_seconds
+        self._max_tokens = runtime.max_tokens
 
     def generate(self, *, query: str, matches: list[RetrievedChunk]) -> GroundedAnswer:
         chunk_map: dict[str, tuple[PolicyChunk, float]] = {
@@ -93,6 +96,7 @@ class OpenAICompatibleAnswerGenerator(BaseAnswerGenerator):
         body = {
             "model": self.model_name,
             "temperature": 0.0,
+            "max_tokens": self._max_tokens,
             "response_format": {"type": "json_object"},
             "messages": [
                 {"role": "system", "content": system_prompt},
@@ -144,7 +148,11 @@ class OpenAICompatibleAnswerGenerator(BaseAnswerGenerator):
             )
         if not answer_text or not citations:
             raise GenerationError("Grounded answer must be non-empty and cite >= 1 chunk.")
-        return GroundedAnswer(answer=answer_text, citations=citations)
+        return GroundedAnswer(
+            answer=answer_text,
+            citations=citations,
+            usage=extract_token_usage(raw_payload),
+        )
 
 
 def build_generator(runtime: RuntimeConfig) -> BaseAnswerGenerator:

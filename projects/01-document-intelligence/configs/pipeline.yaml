@@ -7,6 +7,7 @@ runtime:
   base_url: http://localhost:11434/v1
   model: llama3.2
   timeout_seconds: 15.0
+  max_tokens: 800
 
 routing:
   tier1_min_confidence: 0.90
