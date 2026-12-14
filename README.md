@@ -1,5 +1,10 @@
 # FDE AI Systems Lab
 
+[![CI](https://github.com/karitselmuthu/fde-ai-systems-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/karitselmuthu/fde-ai-systems-lab/actions/workflows/ci.yml)
+[![Security (SAST · SCA · Container · CWPP)](https://github.com/karitselmuthu/fde-ai-systems-lab/actions/workflows/security.yml/badge.svg)](https://github.com/karitselmuthu/fde-ai-systems-lab/actions/workflows/security.yml)
+
+
+
 <p align="left">
   <a href="#quick-start"><img src="https://img.shields.io/badge/Install_with-uv-DE5FE9?style=for-the-badge&logo=astral&logoColor=white" alt="Install with uv" /></a>
   <a href="docs/local-setup.md"><img src="https://img.shields.io/badge/Run_with-Docker_Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Run with Docker Compose" /></a>
