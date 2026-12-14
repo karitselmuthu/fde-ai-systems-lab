@@ -31,7 +31,13 @@ build-backend = "hatchling.build"
 packages = ["shared", "projects"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = [
+    "tests",
+    "projects/01-document-intelligence/tests",
+    "projects/02-knowledge-copilot/tests",
+    "projects/03-workflow-agent/tests",
+    "projects/04-ops-insights-and-ship/tests",
+]
 pythonpath = ["."]
 asyncio_mode = "auto"
 markers = [

@@ -46,8 +46,9 @@ services:
       context: .
       dockerfile: deploy/local/Dockerfile.service
     container_name: fde-lab-doc-intel
-    command: ["uvicorn", "projects.01-document-intelligence.src.app:app", "--host", "0.0.0.0", "--port", "8001"]
+    command: ["uvicorn", "src.app:app", "--app-dir", "projects/01-document-intelligence", "--host", "0.0.0.0", "--port", "8001"]
     environment:
+      PYTHONPATH: /app:/app/projects/01-document-intelligence
       LLM_PROVIDER: ${LLM_PROVIDER:-mock}
       LLM_BASE_URL: ${LLM_BASE_URL:-http://ollama:11434/v1}
       LLM_MODEL: ${LLM_MODEL:-llama3.2}
@@ -62,8 +63,9 @@ services:
       context: .
       dockerfile: deploy/local/Dockerfile.service
     container_name: fde-lab-knowledge-copilot
-    command: ["uvicorn", "projects.02-knowledge-copilot.src.app:app", "--host", "0.0.0.0", "--port", "8002"]
+    command: ["uvicorn", "src.app:app", "--app-dir", "projects/02-knowledge-copilot", "--host", "0.0.0.0", "--port", "8002"]
     environment:
+      PYTHONPATH: /app:/app/projects/02-knowledge-copilot
       LLM_PROVIDER: ${LLM_PROVIDER:-mock}
       LLM_BASE_URL: ${LLM_BASE_URL:-http://ollama:11434/v1}
       LLM_MODEL: ${LLM_MODEL:-llama3.2}
@@ -78,8 +80,9 @@ services:
       context: .
       dockerfile: deploy/local/Dockerfile.service
     container_name: fde-lab-workflow-agent
-    command: ["uvicorn", "projects.03-workflow-agent.src.app:app", "--host", "0.0.0.0", "--port", "8003"]
+    command: ["uvicorn", "src.app:app", "--app-dir", "projects/03-workflow-agent", "--host", "0.0.0.0", "--port", "8003"]
     environment:
+      PYTHONPATH: /app:/app/projects/03-workflow-agent
       LLM_PROVIDER: ${LLM_PROVIDER:-mock}
       LLM_BASE_URL: ${LLM_BASE_URL:-http://ollama:11434/v1}
       LLM_MODEL: ${LLM_MODEL:-llama3.2}
@@ -94,8 +97,9 @@ services:
       context: .
       dockerfile: deploy/local/Dockerfile.service
     container_name: fde-lab-ops-insights
-    command: ["uvicorn", "projects.04-ops-insights-and-ship.src.app:app", "--host", "0.0.0.0", "--port", "8004"]
+    command: ["uvicorn", "src.app:app", "--app-dir", "projects/04-ops-insights-and-ship", "--host", "0.0.0.0", "--port", "8004"]
     environment:
+      PYTHONPATH: /app:/app/projects/04-ops-insights-and-ship
       LLM_PROVIDER: ${LLM_PROVIDER:-mock}
       MOCK_CUSTOMER_URL: http://mock-customer:8000
     ports:
