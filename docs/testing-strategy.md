@@ -1,38 +1,45 @@
 # Testing Strategy
 
-`fde-ai-systems-lab` splits verification across five test suites under `tests/` so fast local checks run offline in deterministic mock mode (`LLM_PROVIDER=mock`), while live local LLM (Ollama) and containerized runs remain opt-in.
+This lab uses a **two-tier local testing workflow** ([docs/local-setup.md](local-setup.md)) backed by a five-tier test pyramid:
 
-## Suite Split
+- **Tier 1 (Fast Deterministic Loop):** Runs offline in `LLM_PROVIDER=mock` mode with zero Docker or GPU dependencies (`make lint`, `make test`, `unittest`, and `eval/evaluate.py`).
+- **Tier 2 (Live Local LLM + Containers):** Runs against local `Ollama` (`LLM_PROVIDER=openai_compatible`) and `Postgres + pgvector` via `docker compose --profile local-llm up -d` prior to customer demos and UAT.
 
-| Suite | Directory | Pytest Marker | Purpose |
+## Test Tiers & Locations
+
+| Tier | Directory / Marker | Scope | Default Runtime |
 |---|---|---|---|
-| **Unit** | `tests/unit/` | `unit` | Pydantic contracts, correlation IDs, config loading, deterministic validation rules, routing thresholds |
-| **Integration** | `tests/integration/` | `integration` | End-to-end portal -> pipeline -> human approval queue -> audit log flows and FastAPI `TestClient` routes |
-| **Security** | `tests/security/` | `security` | Cross-tenant isolation (`PermissionError`), tenant-scoped loaders, recursive PII redaction, prompt-injection resilience |
-| **Failover** | `tests/failover/` | `failover` | LLM timeouts, unreachable local Ollama endpoints, malformed JSON fallback to `human_review`, invalid provider handling |
-| **Acceptance** | `tests/acceptance/` | `acceptance` | Golden-set accuracy, uncertain-case recall, STP rate, and evidence-span gates per client engagement |
+| **Unit** | `tests/unit/` (`@pytest.mark.unit`) | Schemas, deterministic validators, routing rules, PII redaction | `LLM_PROVIDER=mock` |
+| **Integration** | `tests/integration/` (`@pytest.mark.integration`) | Synthetic portal loader -> pipeline -> human approval queue -> audit log | `LLM_PROVIDER=mock` |
+| **Security** | `tests/security/` (`@pytest.mark.security`) | Tenant isolation (`PermissionError` on cross-tenant access), tenant-scoped queries, PII masking | `LLM_PROVIDER=mock` |
+| **Failover** | `tests/failover/` (`@pytest.mark.failover`) | Local LLM timeouts, unreachable endpoints, malformed JSON fallback to `human_review` | `LLM_PROVIDER=mock` |
+| **Acceptance** | `tests/acceptance/` (`@pytest.mark.acceptance`) | Golden-set accuracy, uncertain-case recall, and STP targets per engagement | `LLM_PROVIDER=mock` |
 
-## Running Tests Locally
+Project-specific tests also live inside each project under `projects/<project>/tests/` and are included in `pyproject.toml` `testpaths`.
 
-### Standard Python (No external install required for core suites)
+## Running Tests
+
+With `uv` dependencies installed (`make setup`):
+
 ```bash
-# Run all five suites
-python3 -m unittest discover -s tests -p "test_*.py" -v
-
-# Run individual suites
-python3 -m unittest discover -s tests/unit -p "test_*.py" -v
-python3 -m unittest discover -s tests/integration -p "test_*.py" -v
-python3 -m unittest discover -s tests/security -p "test_*.py" -v
-python3 -m unittest discover -s tests/failover -p "test_*.py" -v
-python3 -m unittest discover -s tests/acceptance -p "test_*.py" -v
-```
-
-### Pytest / `uv` Workflow (Includes FastAPI `TestClient` checks)
-```bash
-make test
+make test              # All suites (root tests/ + projects/*/tests)
 make test-unit
 make test-integration
 make test-security
 make test-failover
 make test-acceptance
 ```
+
+Without external packages installed (pure Python stdlib + Pydantic):
+
+```bash
+python3 -m unittest discover -s tests -p "test_*.py" -v
+python3 -m unittest discover -s projects/01-document-intelligence/tests -p "test_*.py" -v
+```
+
+## Release Gate Rules
+
+1. **Zero silent claim drops:** Any runtime extraction failure must route to `human_review` (`failover` tier).
+2. **Strict tenant boundary:** Cross-tenant reads or resolutions must raise `PermissionError` / HTTP `403` (`security` tier).
+3. **Golden-set threshold enforcement:** Changes to prompts, thresholds, or validators must pass `acceptance` targets before merging.
+
