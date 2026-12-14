@@ -34,3 +34,6 @@ jobs:
 
       - name: Run Project 01 golden-set evaluation
         run: uv run python projects/01-document-intelligence/eval/evaluate.py
+
+      - name: Run Project 02 golden-set evaluation
+        run: uv run python projects/02-knowledge-copilot/eval/evaluate.py

@@ -13,7 +13,7 @@ A local-first engineering lab and Forward Deployed Engineer (FDE) reference plat
 | Project | Status | Simulated Client | FDE Focus | Local UI / API | README |
 |---|---|---|---|---|---|
 | `01-document-intelligence` | **Active (Implemented)** | Northwind Mutual | Map claims work, agree field-accuracy goals, define uncertain-case review | Web UI (`:8001/`) + Swagger (`:8001/docs`) | [Project 01 README](projects/01-document-intelligence/README.md) |
-| `02-knowledge-copilot` | Planned | *TBD* | Grounded RAG, tenant ACL filtering, citation enforcement, refusal behavior | Planned FastAPI Web UI + Swagger (`:8002`) | [Project 02 README](projects/02-knowledge-copilot/README.md) |
+| `02-knowledge-copilot` | **Active (Implemented)** | Saint Clare Health | Document access (RBAC + tenant ACLs), privacy boundaries, citation accuracy, refusal expectations | Web UI (`:8002/`) + Swagger (`:8002/docs`) | [Project 02 README](projects/02-knowledge-copilot/README.md) |
 | `03-workflow-agent` | Planned | *TBD* | Policy guardrails, typed tool execution, human approval queue integration | Planned FastAPI Web UI + Swagger (`:8003`) | [Project 03 README](projects/03-workflow-agent/README.md) |
 | `04-ops-insights-and-ship` | Planned | *TBD* | Telemetry aggregation, golden-set regression gates, handover runbooks | Planned FastAPI Web UI + Swagger (`:8004`) | [Project 04 README](projects/04-ops-insights-and-ship/README.md) |
 
@@ -37,12 +37,21 @@ A local-first engineering lab and Forward Deployed Engineer (FDE) reference plat
 ```bash
 cp .env.example .env
 uv sync --all-extras
+# Project 01 (Northwind Mutual) demo, eval & tests
 python3 projects/01-document-intelligence/demo/run_demo.py
 python3 projects/01-document-intelligence/eval/evaluate.py
 python3 -m unittest discover -s projects/01-document-intelligence/tests -p "test_*.py" -v
 
+# Project 02 (Saint Clare Health) demo, eval & tests
+python3 projects/02-knowledge-copilot/demo/run_demo.py
+python3 projects/02-knowledge-copilot/eval/evaluate.py
+python3 -m unittest discover -s projects/02-knowledge-copilot/tests -p "test_*.py" -v
+
 # Launch Project 01 Web UI (http://localhost:8001/) and Swagger UI (http://localhost:8001/docs)
 LLM_PROVIDER=mock uv run uvicorn src.app:app --app-dir projects/01-document-intelligence --reload --port 8001
+
+# Launch Project 02 Web UI (http://localhost:8002/) and Swagger UI (http://localhost:8002/docs)
+LLM_PROVIDER=mock uv run uvicorn src.app:app --app-dir projects/02-knowledge-copilot --reload --port 8002
 ```
 
 See [docs/local-setup.md](docs/local-setup.md) for the Two-Tier Local Testing Workflow and Web UI testing checklist.
