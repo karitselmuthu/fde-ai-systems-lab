@@ -4,7 +4,7 @@
 
 - **Zero Cloud Spend by Default:** All projects run locally via Python (`uv`), FastAPI, Docker Compose (`Postgres + pgvector`), and local `Ollama` (`LLM_PROVIDER=openai_compatible`) or deterministic `LLM_PROVIDER=mock`.
 - **No Unintended External API Calls:** `LLM_PROVIDER=mock` performs zero network calls. `LLM_PROVIDER=openai_compatible` defaults to `http://localhost:11434/v1` so policyholder or customer PII never leaves the local host.
-- **Opt-In Cloud Isolation:** Cloud manifests belong strictly in `deploy/cloud-optional/` and are never triggered by `Makefile`, `.github/workflows/ci.yml`, or `compose.yaml`.
+- **Opt-In Cloud Isolation:** Cloud manifests belong strictly in `deploy/cloud-optional/` (see [GCP Cloud Run opt-in guide](../deploy/cloud-optional/gcp/README.md) for Cloud SQL, IAP, and private VPC LLM hosting) and are never triggered by `Makefile`, `.github/workflows/ci.yml`, or `compose.yaml`.
 
 ## Cost & ROI Modeling (Northwind Mutual Reference)
 
