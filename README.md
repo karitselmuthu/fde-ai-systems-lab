@@ -1,5 +1,5 @@
 # FDE AI Systems Lab
-[![Top language](https://img.shields.io/github/languages/top/karitselmuthu/fde-ai-systems-lab?style=flat-square)](https://github.com/karitselmuthu/fde-ai-systems-lab/languages)
+**Languages:** [![Python 79.4%](https://img.shields.io/badge/Python-79.4%25-3776AB?style=flat-square)](https://github.com/karitselmuthu/fde-ai-systems-lab/languages) [![HTML 19.8%](https://img.shields.io/badge/HTML-19.8%25-E34F26?style=flat-square)](https://github.com/karitselmuthu/fde-ai-systems-lab/languages) [![Makefile 0.7%](https://img.shields.io/badge/Makefile-0.7%25-427819?style=flat-square)](https://github.com/karitselmuthu/fde-ai-systems-lab/languages)
 
 [![CI](https://github.com/karitselmuthu/fde-ai-systems-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/karitselmuthu/fde-ai-systems-lab/actions/workflows/ci.yml)
 [![Security (SAST · SCA · Container · CWPP)](https://github.com/karitselmuthu/fde-ai-systems-lab/actions/workflows/security.yml/badge.svg)](https://github.com/karitselmuthu/fde-ai-systems-lab/actions/workflows/security.yml)
